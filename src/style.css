@@ -81,15 +81,19 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .hero-poster img, .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-video { opacity: 0; transition: opacity .6s cubic-bezier(.23,1,.32,1); }
 .hero-video.is-playing { opacity: 1; }
-/* Veil: darkest behind the copy (bottom), lighter in the middle, a touch at the top for the navbar. */
+/* Veil in palette colours only: --black (13,13,13) behind the copy, fading out upwards,
+   with a warm --sun-3 (158,84,32) cast so the video keeps the sunset tone of the reference. */
 .hero-veil { position: absolute; inset: 0; background:
-  linear-gradient(to top, rgba(8,7,6,.93) 0%, rgba(8,7,6,.86) 35%, rgba(8,7,6,.76) 55%, rgba(8,7,6,.3) 76%, rgba(8,7,6,.45) 100%); }
+  linear-gradient(to top, rgba(13,13,13,.72) 0%, rgba(13,13,13,.55) 32%, rgba(13,13,13,.3) 52%, rgba(13,13,13,0) 72%),
+  linear-gradient(to bottom, rgba(13,13,13,.4) 0%, rgba(13,13,13,0) 16%),
+  linear-gradient(to top, rgba(158,84,32,.28), rgba(158,84,32,0) 60%); }
+.hero-copy { text-shadow: 0 1px 18px rgba(13,13,13,.45); }
 .hero-body { width: 100%; padding-top: calc(var(--head-h) + 24px); padding-bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px)); }
 .hero-copy { max-width: 640px; display: grid; justify-items: start; }
-.hero-label { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(251,248,225,.8); }
+.hero-label { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(251,248,225,.9); }
 .hero-title { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 15.5vw, 128px); line-height: 1.08; letter-spacing: -.005em; text-wrap: balance; }
 .hero-text { margin: 12px 0 0; font-size: clamp(24px, 6.4vw, 40px); line-height: 1.2; font-weight: 400; color: rgba(251,248,225,.82); max-width: 22ch; text-wrap: pretty; }
-.hero-cta { margin-top: 22px; display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--red-ui); color: var(--cream); font-size: 16px; font-weight: 700; letter-spacing: .03em; text-decoration: none; transition: background-color .2s ease, transform .16s cubic-bezier(.23,1,.32,1); }
+.hero-cta { margin-top: 22px; display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--red); color: var(--cream); font-size: 19px; font-weight: 700; letter-spacing: .03em; text-decoration: none; transition: background-color .2s ease, transform .16s cubic-bezier(.23,1,.32,1); }
 .hero-cta:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) { .hero-cta:hover { background: var(--red-deep); } }
 .hero-cta:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
@@ -105,8 +109,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 @media (min-width: 769px) {
   .hero { min-height: 100svh; }
   .hero-veil { background:
-    linear-gradient(to right, rgba(8,7,6,.9) 0%, rgba(8,7,6,.8) 40%, rgba(8,7,6,.5) 60%, rgba(8,7,6,.1) 85%),
-    linear-gradient(to top, rgba(8,7,6,.7) 0%, rgba(8,7,6,0) 55%, rgba(8,7,6,.35) 100%); }
+    linear-gradient(to right, rgba(13,13,13,.66) 0%, rgba(13,13,13,.5) 38%, rgba(13,13,13,.18) 62%, rgba(13,13,13,0) 82%),
+    linear-gradient(to top, rgba(13,13,13,.45) 0%, rgba(13,13,13,0) 50%),
+    linear-gradient(to bottom, rgba(13,13,13,.4) 0%, rgba(13,13,13,0) 16%),
+    linear-gradient(to top, rgba(158,84,32,.25), rgba(158,84,32,0) 60%); }
   .hero-body { padding-bottom: clamp(56px, 9vh, 110px); }
   .hero-text { max-width: 26ch; }
   .hero-cta { width: auto; }
