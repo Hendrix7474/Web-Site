@@ -68,6 +68,11 @@ export const C = {
   navCta: 'Trova il tuo programma',
 
   // Home hero (testi provvisori)
+  problem: {
+    title: 'Ti alleni tanto. Ma in campo non cambia niente.',
+    points: ['Copi schede da TikTok senza un ordine', 'Fai sempre gli stessi esercizi', 'Non sai quando spingere e quando recuperare'],
+    bridge: ['Il problema non è quanto ti alleni.', 'È come è organizzato.'],
+  },
   hero: {
     label: 'Basketball performance',
     title: 'Diventa più forte ed esplosivo.',

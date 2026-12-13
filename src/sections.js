@@ -70,6 +70,22 @@ export function pageHero(key, photo = '[Foto]') {
 </section>`;
 }
 
+// Sezione PROBLEMA (home, subito sotto la Hero): titolo → 3 situazioni → frase-ponte verso il Metodo
+const xIcon = `<svg class="pb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>`;
+export function problem() {
+  const p = C.problem;
+  return `
+<section class="problem" aria-labelledby="problem-t">
+  <div class="wrap problem-in">
+    <h2 id="problem-t" class="problem-title">${p.title.split(/(?<=\.)\s+/).map((t) => `<span>${esc(t)}</span>`).join(' ')}</h2>
+    <ul class="problem-list">
+      ${list(p.points, (t) => `<li>${xIcon}<span>${esc(t)}</span></li>`)}
+    </ul>
+    <p class="problem-bridge">${esc(p.bridge[0])} <strong>${esc(p.bridge[1])}</strong></p>
+  </div>
+</section>`;
+}
+
 export function intro(withLink = false) {
   return `
 <section class="intro" aria-labelledby="metodo-t">

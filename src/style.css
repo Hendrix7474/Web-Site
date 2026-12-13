@@ -123,6 +123,25 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 /* On the home page the header sits on the dark video, so its text starts light. */
 body[data-page="home"] .site-head:not(.is-solid), body:not([data-page]) .site-head:not(.is-solid) { color: var(--cream); }
 
+/* ---------- PROBLEMA (home, sotto la Hero) ---------- */
+.problem { background: var(--cream); color: var(--black); padding: 56px 0 64px; }
+.problem-in { max-width: 720px; }
+.problem-title { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 11.4vw, 84px); line-height: 1.04; letter-spacing: -.005em; text-wrap: balance; }
+.problem-title span { display: block; } /* ogni frase va a capo da sola */
+.problem-list { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid rgba(13,13,13,.14); }
+.problem-list li { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(13,13,13,.14); font-size: 18px; font-weight: 500; line-height: 1.3; }
+.pb-ico { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; }
+.problem-bridge { margin: 32px 0 0; font-size: clamp(24px, 6.2vw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.problem-bridge strong { display: block; color: var(--red); font-weight: 800; }
+@media (min-width: 769px) {
+  .problem { min-height: 60vh; display: flex; align-items: center; padding: clamp(48px, 7vh, 72px) 0; }
+  .problem-title { font-size: 64px; }
+  .problem-in { margin: 0 auto; text-align: center; }
+  .problem-list { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border: 0; text-align: left; }
+  .problem-list li { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 0 0; border-bottom: 0; border-top: 2px solid var(--black); font-size: 19px; }
+  .problem-bridge { margin-top: 40px; }
+}
+
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 /* ---------- METHOD INTRO ---------- */

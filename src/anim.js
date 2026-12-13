@@ -18,6 +18,22 @@ const ROT = [-7, 5, -4, 8];
   Each step lasts 0.4s with an ease-out cubic curve; steps start 0.14s apart.
   It waits for the web fonts (max 0.8s) so it plays on the final text, not on a fallback font.
 */
+// PROBLEMA: entra quando è sullo schermo. Titolo → tre punti (80ms l'uno dall'altro) → frase-ponte.
+export function setupProblem() {
+  const sec = $('.problem');
+  if (!sec || reduce) return;
+  const title = $('.problem-title', sec);
+  const items = Array.from(sec.querySelectorAll('.problem-list li'));
+  const bridge = $('.problem-bridge', sec);
+  [title, ...items, bridge].forEach((el) => { el.style.opacity = '0'; });
+  const E = { duration: 0.4, ease: [0.33, 1, 0.68, 1] };
+  inView(sec, () => {
+    animate(title, { opacity: [0, 1], y: [24, 0] }, E);
+    animate(items, { opacity: [0, 1], y: [16, 0] }, { ...E, delay: stagger(0.08, { startDelay: 0.2 }) });
+    animate(bridge, { opacity: [0, 1], y: [16, 0] }, { ...E, delay: 0.2 + items.length * 0.08 + 0.12 });
+  }, { amount: 0.35 });
+}
+
 export function setupHeroIntro() {
   const copy = $('.hero-copy');
   if (!copy || reduce) return;
