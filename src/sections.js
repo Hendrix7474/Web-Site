@@ -24,6 +24,8 @@ const courtSvg = `<svg viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hi
 
 // Words never break mid-word; each word masks its own letters for the rise-in.
 const words = (t) => t.split(' ').map((w) => `<span class="w">${chars(w)}</span>`).join(' ');
+// Hero: lettere separate per l'entrata; il testo intero resta leggibile dai lettori di schermo
+const letters = (t) => `<span class="sr-only">${esc(t)}</span><span class="split" aria-hidden="true">${t.split(' ').map((w) => `<span class="lw">${list([...w], (ch) => `<span class="lt">${esc(ch)}</span>`)}</span>`).join(' ')}</span>`;
 const chars = (w) => list([...w], (ch) => `<span class="ch">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`);
 
 /* Home hero: full-screen background video, copy in the lower half. */
@@ -42,10 +44,10 @@ export function homeHero() {
   </div>
   <div class="wrap hero-body">
     <div class="hero-copy">
-      <p class="hero-label">${esc(h.label)}</p>
-      <h1 id="hero-t" class="hero-title">${esc(h.title)}</h1>
-      <p class="hero-text">${esc(h.text)}</p>
-      <a href="${h.ctaHref}" class="hero-cta">${esc(h.cta)}</a>
+      <p class="hero-label">${letters(h.label)}</p>
+      <h1 id="hero-t" class="hero-title">${letters(h.title)}</h1>
+      <p class="hero-text">${letters(h.text)}</p>
+      <a href="${h.ctaHref}" class="hero-cta">${letters(h.cta)}</a>
     </div>
   </div>
 </section>`;

@@ -21,15 +21,29 @@ const ROT = [-7, 5, -4, 8];
 export function setupHeroIntro() {
   const copy = $('.hero-copy');
   if (!copy || reduce) return;
-  const items = Array.from(copy.children); // label, h1, subheadline, CTA (source order)
   copy.classList.add('is-pending');
-  const rise = [28, 64, 36, 36]; // px travelled by each element
+  const EASE_OUT = [0.33, 1, 0.68, 1];
+  const DUR = 0.36; // durata di ogni lettera
+  // ordine: label → headline → subheadline → CTA; gap = distanza tra una lettera e la successiva
+  const groups = [
+    { el: $('.hero-label', copy), rise: '0.9em', gap: 0.018 },
+    { el: $('.hero-title', copy), rise: '0.6em', gap: 0.035 },
+    { el: $('.hero-text', copy), rise: '0.7em', gap: 0.012 },
+    { el: $('.hero-cta', copy), rise: '0.9em', gap: 0.025 },
+  ];
   const play = () => {
-    items.forEach((el, i) => {
-      animate(el, { opacity: [0, 1], y: [rise[i] ?? 32, 0] }, { duration: 0.4, delay: 0.12 + i * 0.14, ease: [0.33, 1, 0.68, 1] });
+    let t = 0.1;
+    groups.forEach(({ el, rise, gap }) => {
+      if (!el) return;
+      const lts = Array.from(el.querySelectorAll('.lt'));
+      if (el.classList.contains('hero-cta')) {
+        animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: DUR, delay: t, ease: EASE_OUT });
+        t += 0.12;
+      }
+      animate(lts, { opacity: [0, 1], y: [rise, '0em'] }, { duration: DUR, delay: stagger(gap, { startDelay: t }), ease: EASE_OUT });
+      t += lts.length * gap + 0.12; // il gruppo dopo parte appena questo ha quasi finito di comparire
     });
     copy.classList.remove('is-pending');
-    // keep them hidden until their own delay starts (Motion applies the first keyframe immediately)
   };
   const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]) : Promise.resolve();
   fontsReady.then(() => requestAnimationFrame(play));

@@ -101,7 +101,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 /* Entrance: label → headline → subheadline → CTA, rising from below. */
 /* Entrance is driven by JS (anim.js → setupHeroIntro); until it runs, the copy waits hidden.
    Without JS or with reduced motion the class is never added and the text is simply there. */
-.hero-copy.is-pending > * { opacity: 0; }
+.hero-copy.is-pending .lt, .hero-copy.is-pending .hero-cta { opacity: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hero-copy .lw { display: inline-block; white-space: nowrap; }
+.hero-copy .lt { display: inline-block; will-change: transform, opacity; }
 
 @media (min-width: 769px) {
   .hero { min-height: 100svh; }
