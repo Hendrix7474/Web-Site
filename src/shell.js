@@ -60,8 +60,9 @@ export function footer() {
 
 /*
   Header behaviour:
-  - at the very top it is transparent over the hero; once the page scrolls it gets a solid dark background;
-  - scrolling down past 100px hides it (translateY, 250ms ease in CSS); scrolling up shows it at once;
+  - at the very top it is transparent over the hero (and stays so while scrolling down);
+  - scrolling down past 100px hides it (translateY, 250ms ease in CSS);
+  - scrolling up shows it at once with a solid dark background; back at the top it turns transparent again;
   - movements under 8px are ignored; it never hides while the mobile menu is open
     or while keyboard focus is inside it.
 */
@@ -80,11 +81,12 @@ export function setupHeader() {
   const update = () => {
     ticking = false;
     const y = Math.max(0, window.scrollY);
-    head.classList.toggle('is-solid', y > 0 || menuOpen);
+    // Back at the very top: transparent again over the hero.
+    if (y === 0 && !menuOpen) { head.classList.remove('is-solid'); setHidden(false); lastY = 0; return; }
     const delta = y - lastY;
     if (Math.abs(delta) < MIN_DELTA) return; // keep lastY so slow scrolls still add up
     if (delta > 0 && y > HIDE_AFTER) setHidden(true);
-    else if (delta < 0) setHidden(false);
+    else if (delta < 0) { setHidden(false); head.classList.add('is-solid'); }
     lastY = y;
   };
   window.addEventListener('scroll', () => {
