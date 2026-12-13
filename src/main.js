@@ -1,5 +1,5 @@
 import { C } from './content.js';
-import { header, footer, setupDropdowns, setupSheet } from './shell.js';
+import { header, footer, setupHeader } from './shell.js';
 import * as S from './sections.js';
 import * as A from './anim.js';
 import './style.css';
@@ -18,7 +18,7 @@ const PAGES = {
   domande: () => S.pageHero('domande', '[Foto: genitore e atleta]') + S.faq(C.faq, C.faqTitle, S.contactBox()) + S.cta()
 };
 
-const navKey = page === 'programma' ? 'programmi' : page;
+const navKey = page;
 document.querySelector('#app').innerHTML = `${S.paperFilter}
 <div class="page">
   ${header(navKey)}
@@ -26,8 +26,7 @@ document.querySelector('#app').innerHTML = `${S.paperFilter}
   ${footer()}
 </div>`;
 
-setupDropdowns();
-setupSheet();
+setupHeader();
 A.setupHomeHero();
 A.setupPageHero();
 A.setupReveals();

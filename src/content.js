@@ -1,5 +1,5 @@
 export const C = {
-  // Main menu. Each group: a top link (its own page) plus the dropdown items.
+  // Footer sitemap: each group has a heading link and its sub-links.
   menu: [
     { label: 'Programmi online', href: 'programmi.html', page: 'programmi', items: [
       { label: '[Programma 1]', href: 'programma-1.html' },
@@ -19,10 +19,16 @@ export const C = {
     { label: 'In arrivo', href: 'pro.html', page: 'pro' },
     { label: 'Domande', href: 'domande.html', page: 'domande' }
   ],
+  // Header links (centre). page: the body[data-page] values that mark the link as current.
+  nav: [
+    { label: 'Programmi', href: 'programmi.html', pages: ['programmi', 'programma'] },
+    { label: 'Chi siamo', href: 'chi-siamo.html', pages: ['chi-siamo'] },
+    { label: 'FAQ', href: 'domande.html', pages: ['domande'] }
+  ],
+  navLogin: 'Accedi',
   loginHref: '#area-riservata',
-  menuOpen: 'Menu',
+  menuOpen: 'Apri il menu',
   menuClose: 'Chiudi il menu',
-  subOpen: 'Apri il sottomenu',
   home: 'Home',
 
   pages: {
