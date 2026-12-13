@@ -103,7 +103,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
    Without JS or with reduced motion the class is never added and the text is simply there. */
 .hero-copy.is-pending .lt, .hero-copy.is-pending .hero-cta { opacity: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.hero-copy .lw { display: inline-block; white-space: nowrap; }
+.hero-copy .lw { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: .18em .04em .1em; margin: -.18em -.04em -.1em; } /* maschera: la lettera esce da sotto la riga; il margine tiene spazio per accenti e code */
 .hero-copy .lt { display: inline-block; will-change: transform, opacity; }
 
 @media (min-width: 769px) {

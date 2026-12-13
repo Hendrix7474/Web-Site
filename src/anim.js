@@ -23,25 +23,32 @@ export function setupHeroIntro() {
   if (!copy || reduce) return;
   copy.classList.add('is-pending');
   const EASE_OUT = [0.33, 1, 0.68, 1];
-  const DUR = 0.36; // durata di ogni lettera
-  // ordine: label → headline → subheadline → CTA; gap = distanza tra una lettera e la successiva
+  const DUR = 0.38; // durata di ogni lettera
+  // Ogni lettera sale da sotto la propria riga (maschera). Le partenze sono mescolate dentro
+  // una finestra breve, così il movimento si legge dal basso verso l'alto e non da sinistra a destra.
+  // ordine dei gruppi: label → headline → subheadline → CTA
   const groups = [
-    { el: $('.hero-label', copy), rise: '0.9em', gap: 0.018 },
-    { el: $('.hero-title', copy), rise: '0.6em', gap: 0.035 },
-    { el: $('.hero-text', copy), rise: '0.7em', gap: 0.012 },
-    { el: $('.hero-cta', copy), rise: '0.9em', gap: 0.025 },
+    { el: $('.hero-label', copy), window: 0.22 },
+    { el: $('.hero-title', copy), window: 0.32 },
+    { el: $('.hero-text', copy), window: 0.3 },
+    { el: $('.hero-cta', copy), window: 0.18 },
   ];
+  // ordine pseudo-casuale ma sempre uguale (niente sorprese tra un caricamento e l'altro)
+  const order = (n) => Array.from({ length: n }, (_, i) => ((i * 7919) % 97) / 97);
   const play = () => {
     let t = 0.1;
-    groups.forEach(({ el, rise, gap }) => {
+    groups.forEach(({ el, window: w }) => {
       if (!el) return;
       const lts = Array.from(el.querySelectorAll('.lt'));
       if (el.classList.contains('hero-cta')) {
         animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: DUR, delay: t, ease: EASE_OUT });
         t += 0.12;
       }
-      animate(lts, { opacity: [0, 1], y: [rise, '0em'] }, { duration: DUR, delay: stagger(gap, { startDelay: t }), ease: EASE_OUT });
-      t += lts.length * gap + 0.12; // il gruppo dopo parte appena questo ha quasi finito di comparire
+      const o = order(lts.length);
+      lts.forEach((lt, i) => {
+        animate(lt, { opacity: [0, 1], y: ['105%', '0%'] }, { duration: DUR, delay: t + o[i] * w, ease: EASE_OUT });
+      });
+      t += w + 0.14; // il gruppo successivo parte quando questo è quasi tutto su
     });
     copy.classList.remove('is-pending');
   };
