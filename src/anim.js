@@ -8,22 +8,30 @@ import { esc, list, $, $$, reduce, finePointer, SPRING, SNAPPY, EASE } from './u
 gsap.registerPlugin(ScrollTrigger);
 const ROT = [-7, 5, -4, 8];
 
+/*
+  Home hero video. The text and the poster render first; the video file is only
+  requested after the page has loaded (and never with "reduce motion" or Data Saver).
+  Phones get the lighter file. The video pauses while the hero is off screen.
+*/
 export function setupHomeHero() {
-  const card = $('.hero-card');
-  if (!card || reduce) return;
-  const chars = $$('.hero-word .ch');
-  animate(card, { clipPath: ['inset(12% 8% 12% 8% round 24px)', 'inset(0% 0% 0% 0% round 4px)'] }, { duration: 1.1, ease: EASE });
-  animate('.hero-photo', { y: ['60%', '0%'] }, { delay: 0.35, type: 'spring', bounce: 0.2, visualDuration: 0.9 });
-  animate(chars, { y: ['105%', '0%'], rotate: [8, 0] }, { delay: stagger(0.055, { startDelay: 0.55, from: 'center' }), type: 'spring', bounce: 0.35, visualDuration: 0.7 });
-  animate($$('.hero-slash, .hero-side'), { opacity: [0, 1], x: [-16, 0] }, { delay: 1.1, duration: 0.6, ease: EASE });
-  animate($$('.hero-foot h1 .ln > span'), { y: ['110%', '0%'] }, { delay: stagger(0.08, { startDelay: 0.9 }), ...SPRING });
-  animate($$('.hero-foot .reveal'), { opacity: [0, 1], y: [20, 0] }, { delay: stagger(0.1, { startDelay: 1.1 }), ...SPRING });
+  const video = $('.hero-video');
+  if (!video || reduce) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  const small = window.matchMedia('(max-width: 768px)').matches;
 
-  const opts = { target: card, offset: ['start start', 'end start'] };
-  scroll(animate('.hero-word', { y: [0, 90], scale: [1, 0.92] }, { ease: 'linear' }), opts);
-  scroll(animate('.hero-photo', { y: [0, -60] }, { ease: 'linear' }), opts);
-  scroll(animate('.sunball', { scale: [1, 1.6], opacity: [1, 0.4] }, { ease: 'linear' }), opts);
-  springyLetters(chars);
+  const start = () => {
+    video.poster = small ? video.dataset.posterMobile : video.dataset.poster;
+    video.src = small ? video.dataset.srcMobile : video.dataset.src;
+    video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
+    video.play().catch(() => {}); // autoplay refused: the poster simply stays
+    inView(video.closest('.hero'), () => {
+      video.play().catch(() => {});
+      return () => video.pause();
+    });
+  };
+  const later = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200));
+  if (document.readyState === 'complete') later();
+  else window.addEventListener('load', later, { once: true });
 }
 
 function springyLetters(chars) {

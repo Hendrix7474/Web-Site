@@ -26,33 +26,26 @@ const courtSvg = `<svg viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hi
 const words = (t) => t.split(' ').map((w) => `<span class="w">${chars(w)}</span>`).join(' ');
 const chars = (w) => list([...w], (ch) => `<span class="ch">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`);
 
-/* Home hero: the sunset card with the giant crumpled word. */
+/* Home hero: full-screen background video, copy in the lower half. */
 export function homeHero() {
+  const h = C.hero;
   return `
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-card grain">
-      <div class="sunball" aria-hidden="true"></div>
-      <div class="court" aria-hidden="true">${courtSvg}</div>
-      <div class="hero-stage">
-        <div class="hero-photo ph grain" aria-hidden="true"><span class="ph-label">${esc(C.heroPhoto)}</span></div>
-        <p class="slash hero-slash">${esc(C.heroSlash)}</p>
-        <p class="display hero-word paper" aria-hidden="true">${chars(C.heroWord)}</p>
-        <span class="hero-side" aria-hidden="true">${esc(C.heroSide)}</span>
-      </div>
-    </div>
-    <div class="hero-foot">
-      <div>
-        <p class="kick">${esc(C.heroKicker)}</p>
-        <h1 class="display">${list(C.heroTitle, (w, i) => `<span class="ln"><span${i === 2 ? ' class="red"' : ''}>${esc(w)}</span></span>`)}</h1>
-      </div>
-      <div>
-        <p class="lead soft reveal">${esc(C.heroText)}</p>
-        <div class="actions reveal">
-          <a href="programmi.html" class="btn btn-red">${esc(C.heroCta)} <span class="arr" aria-hidden="true">→</span></a>
-          <a href="programmi.html#quiz" class="btn btn-line">${esc(C.heroCta2)}</a>
-        </div>
-      </div>
+<section class="hero" id="top" aria-labelledby="hero-t">
+  <div class="hero-media" aria-hidden="true">
+    <picture class="hero-poster">
+      <source media="(max-width: 768px)" srcset="${h.posterMobile}">
+      <img src="${h.poster}" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <video class="hero-video" autoplay muted loop playsinline preload="none" disablepictureinpicture
+      data-src="${h.video}" data-src-mobile="${h.videoMobile}" data-poster="${h.poster}" data-poster-mobile="${h.posterMobile}"></video>
+    <div class="hero-veil"></div>
+  </div>
+  <div class="wrap hero-body">
+    <div class="hero-copy">
+      <p class="hero-label">${esc(h.label)}</p>
+      <h1 id="hero-t" class="hero-title">${esc(h.title)}</h1>
+      <p class="hero-text">${esc(h.text)}</p>
+      <a href="${h.ctaHref}" class="hero-cta">${esc(h.cta)}</a>
     </div>
   </div>
 </section>`;

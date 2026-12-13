@@ -67,6 +67,19 @@ export const C = {
   login: 'Area riservata',
   navCta: 'Trova il tuo programma',
 
+  // Home hero (testi provvisori)
+  hero: {
+    label: 'Basketball performance',
+    title: 'Diventa più forte ed esplosivo.',
+    text: 'Programmi online di preparazione atletica per giocatori di basket.',
+    cta: 'Scopri i programmi',
+    ctaHref: 'programmi.html',
+    // Video di sfondo: versione leggera per schermi fino a 768px, poster mostrato subito e con "riduci movimento".
+    video: 'media/hero.mp4',
+    videoMobile: 'media/hero-mobile.mp4',
+    poster: 'media/hero-poster.jpg',
+    posterMobile: 'media/hero-poster-mobile.jpg'
+  },
   heroKicker: 'Preparazione atletica giovanile',
   heroSlash: '/ Allena oggi',
   heroWord: 'Atleti.',
