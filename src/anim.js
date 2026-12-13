@@ -13,6 +13,28 @@ const ROT = [-7, 5, -4, 8];
   requested after the page has loaded (and never with "reduce motion" or Data Saver).
   Phones get the lighter file. The video pauses while the hero is off screen.
 */
+/*
+  Hero entrance: label → headline → subheadline → CTA rise from below, one after another.
+  Each step lasts 0.4s with an ease-out cubic curve; steps start 0.14s apart.
+  It waits for the web fonts (max 0.8s) so it plays on the final text, not on a fallback font.
+*/
+export function setupHeroIntro() {
+  const copy = $('.hero-copy');
+  if (!copy || reduce) return;
+  const items = Array.from(copy.children); // label, h1, subheadline, CTA (source order)
+  copy.classList.add('is-pending');
+  const rise = [28, 64, 36, 36]; // px travelled by each element
+  const play = () => {
+    items.forEach((el, i) => {
+      animate(el, { opacity: [0, 1], y: [rise[i] ?? 32, 0] }, { duration: 0.4, delay: 0.12 + i * 0.14, ease: [0.33, 1, 0.68, 1] });
+    });
+    copy.classList.remove('is-pending');
+    // keep them hidden until their own delay starts (Motion applies the first keyframe immediately)
+  };
+  const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]) : Promise.resolve();
+  fontsReady.then(() => requestAnimationFrame(play));
+}
+
 export function setupHomeHero() {
   const video = $('.hero-video');
   if (!video || reduce) return;

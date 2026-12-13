@@ -27,6 +27,7 @@ document.querySelector('#app').innerHTML = `${S.paperFilter}
 </div>`;
 
 setupHeader();
+A.setupHeroIntro();
 A.setupHomeHero();
 A.setupPageHero();
 A.setupReveals();
