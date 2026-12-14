@@ -308,6 +308,38 @@ export function setupProof() {
   });
 }
 
+/*
+  CHI SIAMO (home): titolo lettera per lettera, foto che sale, foto piccola che ruota in posizione,
+  poi credenziali, storia e bottone. Un eventuale video del team parte senza audio solo quando si vede.
+*/
+export function setupAbout() {
+  const sec = $('.about');
+  if (!sec) return;
+  const auto = !reduce && !(navigator.connection && navigator.connection.saveData);
+  if (auto) $$('video', sec).forEach((v) => inView(v, () => {
+    if (!v.getAttribute('src')) v.src = v.dataset.src;
+    v.play().catch(() => {});
+    return () => v.pause();
+  }, { amount: 0.4 }));
+  if (reduce) return;
+
+  const EASE_OUT = [0.22, 1, 0.36, 1];
+  const lts = $$('.ab-title .lt', sec);
+  const main = $('.ab-main', sec);
+  const inset = $('.ab-inset', sec);
+  const lis = $$('.ab-creds li', sec);
+  const rest = [$('.ab-story', sec), $('.ab-cta', sec)];
+  lts.forEach((l) => { l.style.opacity = '0'; l.style.transform = 'translateY(105%)'; });
+  [main, inset, ...lis, ...rest].filter(Boolean).forEach((el) => { el.style.opacity = '0'; });
+  inView($('.ab-panel', sec), () => {
+    animate(lts, { opacity: [0, 1], y: ['105%', '0%'] }, { duration: 0.5, delay: stagger(0.03, { startDelay: 0.05 }), ease: EASE_OUT });
+    animate(main, { opacity: [0, 1], y: [40, 0] }, { delay: 0.1, ...SPRING });
+    if (inset) animate(inset, { opacity: [0, 1], y: [60, 0], rotate: [16, 5] }, { delay: 0.35, type: 'spring', bounce: 0.35, visualDuration: 0.7 });
+    animate(lis, { opacity: [0, 1], x: [-20, 0] }, { delay: stagger(0.08, { startDelay: 0.4 }), ...SPRING });
+    animate(rest, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, delay: stagger(0.1, { startDelay: 0.7 }), ease: EASE_OUT });
+  }, { amount: 0.25 });
+}
+
 export function setupHomeHero() {
   const video = $('.hero-video');
   if (!video || reduce) return;

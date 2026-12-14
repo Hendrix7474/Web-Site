@@ -187,6 +187,21 @@ export const C = {
     cta: 'Scegli il tuo programma',
     ctaHref: 'programmi.html',
   },
+  // CHI SIAMO (home, dopo Proof). Le credenziali sono quelle del team (team[].cred), così nomi e righe si cambiano in un posto solo.
+  about: {
+    // Tono: diretto, da compagno di squadra più grande, non da curriculum.
+    title: '[La nostra identità in una frase]',
+    // Foto o video veri del team, in campo o in palestra. Video: senza audio e in loop (video: 'media/team.mp4', poster: 'media/team.jpg')
+    photo: '', video: '', poster: '',
+    photoAlt: '[Descrizione della foto]',
+    photoLabel: '[Foto o video: noi in palestra con i ragazzi]',
+    // seconda foto più piccola, opzionale (per toglierla: inset: null)
+    inset: { photo: '', photoAlt: '[Descrizione della foto]', photoLabel: '[Foto: noi in campo]' },
+    credsLabel: 'Chi ti allena',
+    story: '[Perché esiste OTS, in 1–2 righe e con parole dirette: cosa mancava quando avevamo la tua età e cosa abbiamo deciso di fare.]',
+    cta: 'Chi siamo',
+    ctaHref: 'chi-siamo.html',
+  },
   problem: {
     title: 'Ti alleni tanto. Ma in campo non cambia niente.',
     points: ['Copi schede da TikTok senza un ordine', 'Fai sempre gli stessi esercizi', 'Non sai quando spingere e quando recuperare'],
@@ -274,10 +289,11 @@ export const C = {
   teamTitle: 'Chi ti allena',
   teamText: 'Preparatori che lavorano ogni giorno con atleti giovani.',
   photo: '[Foto]',
+  // cred = credenziale in una riga, mostrata nella sezione Chi siamo della home
   team: [
-    { name: '[Nome Cognome]', role: '[Ruolo e specializzazione]' },
-    { name: '[Nome Cognome]', role: '[Ruolo e specializzazione]' },
-    { name: '[Nome Cognome]', role: '[Ruolo e specializzazione]' }
+    { name: '[Nome Cognome]', role: '[Ruolo e specializzazione]', cred: '[Una riga: titolo di studio, squadre seguite o anni di esperienza]' },
+    { name: '[Nome Cognome]', role: '[Ruolo e specializzazione]', cred: '[Una riga: titolo di studio, squadre seguite o anni di esperienza]' },
+    { name: '[Nome Cognome]', role: '[Ruolo e specializzazione]', cred: '[Una riga: titolo di studio, squadre seguite o anni di esperienza]' }
   ],
 
   quotesTitle: 'Cosa dicono atleti e genitori',

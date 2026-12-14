@@ -307,8 +307,8 @@ body[data-page="home"] .site-head:not(.is-solid), body:not([data-page]) .site-he
 .rc-panel { max-width: 1424px; margin: 0 auto; overflow: hidden; background: var(--black); color: var(--cream); border-radius: 20px; padding: 40px 20px 44px; } /* la carta dietro al telefono non esce dal pannello */
 .rc-top { display: grid; grid-template-areas: "title" "visual" "list"; gap: 28px; }
 .rc-title { grid-area: title; margin: 0; color: var(--red); font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(50px, 14.4vw, 112px); line-height: 1.1; letter-spacing: -.005em; text-wrap: balance; } /* resta sotto la headline della Hero */
-.rc-title .lw, .pf-title .lw { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: .18em .04em .08em; margin: -.18em -.04em -.08em; }
-.rc-title .lt, .pf-title .lt { display: inline-block; }
+.rc-title .lw, .pf-title .lw, .ab-title .lw { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: .18em .04em .08em; margin: -.18em -.04em -.08em; }
+.rc-title .lt, .pf-title .lt, .ab-title .lt { display: inline-block; }
 /* telefono */
 .rc-visual { grid-area: visual; position: relative; display: grid; place-items: center; padding: 18px 0 10px; }
 .rc-back { position: absolute; left: 50%; top: 50%; width: min(250px, 64vw); aspect-ratio: 4 / 5; margin: calc(min(250px, 64vw) * -.625) 0 0 calc(min(250px, 64vw) * -.68); border-radius: 22px; transform: rotate(-8deg); box-shadow: 0 30px 60px -24px rgba(0,0,0,.7); }
@@ -491,6 +491,47 @@ html.has-dialog { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pf-pbtn, .pf-dot::before { transition: none; }
+}
+
+/* ---------- CHI SIAMO (home, dopo Proof) ----------
+   Pannello nero più compatto delle Proof. Gerarchia: titolo-identità ≈ foto → credenziali → storia → CTA.
+   Desktop: foto a sinistra, testo a destra. Mobile: in colonna. */
+.about { padding: 0 8px 80px; }
+.ab-panel { max-width: 1424px; margin: 0 auto; display: grid; grid-template-areas: "title" "visual" "creds" "story" "cta"; gap: 20px; padding: 36px 20px; border-radius: 20px; overflow: hidden; background: var(--black); color: var(--cream); }
+.ab-title { grid-area: title; margin: 0; color: var(--red); font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 10.6vw, 76px); line-height: 1.1; letter-spacing: -.005em; text-wrap: balance; }
+.ab-visual { grid-area: visual; position: relative; margin: 0 0 12px; }
+.ab-main { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; }
+.ab-main.ph { display: flex; font-size: 15px; line-height: 1.35; }
+.ab-inset { position: absolute; right: -4px; bottom: -18px; width: 30%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 5px solid #2A2A2A; transform: rotate(5deg); box-shadow: 0 24px 40px -18px rgba(0,0,0,.85); }
+.ab-inset.ph { padding: 10px; font-size: 12px; line-height: 1.3; }
+.ab-creds { grid-area: creds; list-style: none; margin: 0; padding: 0; }
+.ab-creds li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid #2A2A2A; }
+.ab-creds li:last-child { border-bottom: 1px solid #2A2A2A; }
+.ab-av.ph { flex: none; width: 40px; height: 40px; padding: 0; border-radius: 50%; }
+.ab-creds p { margin: 0; display: grid; gap: 2px; min-width: 0; }
+.ab-creds b { font-size: 17px; line-height: 1.3; }
+.ab-creds span { font-size: 15px; line-height: 1.4; color: rgba(251,248,225,.72); }
+.ab-story { grid-area: story; max-width: 46ch; margin: 0; padding-left: 16px; border-left: 3px solid var(--red); font-size: 17px; line-height: 1.5; color: rgba(251,248,225,.9); }
+.ab-cta { grid-area: cta; }
+.ab-btn { width: 100%; min-height: 56px; font-size: 17px; color: var(--cream); border-color: rgba(251,248,225,.55); background: transparent; }
+.ab-btn:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.ab-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+@media (min-width: 769px) {
+  .about { padding: 0 24px 120px; }
+  .ab-panel { padding: 48px 40px; border-radius: 28px; }
+  .ab-btn { width: auto; padding: 0 36px; }
+  .ab-visual { margin-bottom: 20px; }
+  .ab-inset { bottom: -28px; }
+  .ab-story { font-size: 18px; }
+}
+@media (min-width: 961px) {
+  .ab-panel { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto auto auto 1fr; grid-template-areas: "visual ." "visual title" "visual creds" "visual story" "visual cta" "visual ."; column-gap: 64px; row-gap: 0; padding: 56px 56px 64px 48px; }
+  .ab-visual { align-self: center; margin: 0; }
+  .ab-main { aspect-ratio: 5 / 4; border-radius: 20px; }
+  .ab-inset { right: -24px; bottom: -32px; width: 32%; }
+  .ab-title { margin-bottom: 26px; }
+  .ab-story { margin-top: 26px; }
+  .ab-cta { margin-top: 30px; }
 }
 
 /* ---------- QUIZ ---------- */

@@ -232,6 +232,30 @@ export function proof() {
 </section>`;
 }
 
+// CHI SIAMO (home, dopo Proof): titolo-identità ≈ foto → credenziali (una riga ciascuno) → storia → CTA.
+// Desktop: foto a sinistra, testo a destra. Mobile: in colonna (titolo → foto → credenziali → storia → CTA).
+const abPic = (m, cls, ph) => (m.video
+  ? `<video class="${cls}" muted loop playsinline preload="none" poster="${m.poster}" data-src="${m.video}" aria-label="${esc(m.photoAlt)}"></video>`
+  : m.photo
+    ? `<img class="${cls}" src="${m.photo}" alt="${esc(m.photoAlt)}" loading="lazy" decoding="async">`
+    : `<div class="${cls} ph ${ph} grain">${esc(m.photoLabel)}</div>`);
+export function homeAbout() {
+  const a = C.about;
+  return `
+<section class="about" id="chi-siamo" aria-labelledby="ab-t">
+  <div class="ab-panel">
+    <h2 id="ab-t" class="ab-title paper">${letters(a.title)}</h2>
+    <div class="ab-visual">
+      ${abPic(a, 'ab-main', 'dusk')}
+      ${a.inset ? abPic(a.inset, 'ab-inset', 'sun') : ''}
+    </div>
+    <ul class="ab-creds" aria-label="${esc(a.credsLabel)}">${list(C.team, (m, i) => `<li><span class="ph ${PH[i]} ab-av" aria-hidden="true"></span><p><b>${esc(m.name)}</b><span>${esc(m.cred)}</span></p></li>`)}</ul>
+    <p class="ab-story">${esc(a.story)}</p>
+    <div class="ab-cta"><a href="${a.ctaHref}" class="btn ab-btn">${esc(a.cta)} <span class="arr" aria-hidden="true">→</span></a></div>
+  </div>
+</section>`;
+}
+
 // Sezione PROBLEMA (home, subito sotto la Hero): titolo → 3 situazioni → frase-ponte verso il Metodo
 const xIcon = `<svg class="pb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>`;
 export function problem() {
