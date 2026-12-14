@@ -9,7 +9,7 @@ const page = document.body.dataset.page || 'home';
 const slug = document.body.dataset.program;
 
 const PAGES = {
-  home: () => S.homeHero() + S.problem() + S.method() + S.homePrograms() + S.receive() + S.quotes(true) + S.cta(),
+  home: () => S.homeHero() + S.problem() + S.method() + S.homePrograms() + S.receive() + S.proof() + S.cta(),
   programmi: () => S.pageHero('programmi', '[Foto: atleti in allenamento]') + S.programsBlock() + S.quiz() + S.faq(C.faq.slice(0, 3)) + S.cta(),
   programma: () => S.programPage(C.programs.find((p) => p.slug === slug) || C.programs[0]) + S.cta(),
   metodo: () => S.pageHero('metodo', '[Foto: seduta di forza]') + S.intro() + S.pillars() + S.cta(),
@@ -38,6 +38,7 @@ A.setupPillars();
 A.setupPrograms();
 A.setupBilling();
 A.setupReceive();
+A.setupProof();
 A.setupTeam();
 A.setupCta();
 A.setupProgramPage();

@@ -307,8 +307,8 @@ body[data-page="home"] .site-head:not(.is-solid), body:not([data-page]) .site-he
 .rc-panel { max-width: 1424px; margin: 0 auto; overflow: hidden; background: var(--black); color: var(--cream); border-radius: 20px; padding: 40px 20px 44px; } /* la carta dietro al telefono non esce dal pannello */
 .rc-top { display: grid; grid-template-areas: "title" "visual" "list"; gap: 28px; }
 .rc-title { grid-area: title; margin: 0; color: var(--red); font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(50px, 14.4vw, 112px); line-height: 1.1; letter-spacing: -.005em; text-wrap: balance; } /* resta sotto la headline della Hero */
-.rc-title .lw { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: .18em .04em .08em; margin: -.18em -.04em -.08em; }
-.rc-title .lt { display: inline-block; }
+.rc-title .lw, .pf-title .lw { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: .18em .04em .08em; margin: -.18em -.04em -.08em; }
+.rc-title .lt, .pf-title .lt { display: inline-block; }
 /* telefono */
 .rc-visual { grid-area: visual; position: relative; display: grid; place-items: center; padding: 18px 0 10px; }
 .rc-back { position: absolute; left: 50%; top: 50%; width: min(250px, 64vw); aspect-ratio: 4 / 5; margin: calc(min(250px, 64vw) * -.625) 0 0 calc(min(250px, 64vw) * -.68); border-radius: 22px; transform: rotate(-8deg); box-shadow: 0 30px 60px -24px rgba(0,0,0,.7); }
@@ -403,6 +403,94 @@ html.has-dialog { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .rc-btn::before { animation: none; opacity: 0; }
   .rc-play img, .rc-btn { transition: none; }
+}
+
+/* ---------- PROOF (home, dopo Cosa ricevi) ----------
+   Fondo crema (Come funziona è nero). Gerarchia: titolo col dato → contenuto delle card → numeri → nomi → CTA.
+   Mobile/tablet: carosello con scroll-snap e un pezzo della card successiva. Desktop: card affiancate. */
+.proof { padding: 8px 0 96px; }
+.pf-head { text-align: center; }
+.pf-title { margin: 0; color: var(--red); font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(50px, 14.4vw, 112px); line-height: 1.1; letter-spacing: -.005em; text-wrap: balance; } /* resta sotto la headline della Hero */
+.pf-src { margin: 16px auto 0; max-width: 46ch; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+.pf-track { --pad: max(24px, var(--gutter)); list-style: none; margin: 36px 0 0; padding: 8px var(--pad) 26px; display: grid; grid-auto-flow: column; grid-auto-columns: 88%; gap: 12px; align-items: stretch; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; }
+.pf-track::-webkit-scrollbar { display: none; }
+@media (max-width: 640px) { .pf-track { --pad: var(--gutter); } }
+.pf-card { scroll-snap-align: start; display: flex; flex-direction: column; min-width: 0; padding: 8px; border-radius: 26px; background: var(--cream-2); box-shadow: 0 26px 50px -34px rgba(70,45,10,.5); }
+/* contenuto visivo: stesso formato 4:5 per video, chat e foto */
+.pf-media { position: relative; flex: none; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: var(--black); color: var(--cream); }
+.pf-media > video, .pf-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pf-media > .ph { position: absolute; inset: 0; border-radius: 0; font-size: 16px; line-height: 1.35; }
+.pf-video::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(13,13,13,.45), transparent 30%, transparent 78%, rgba(13,13,13,.35)); }
+.pf-badge { position: absolute; z-index: 2; top: 12px; left: 12px; display: inline-flex; gap: 6px; padding: 6px 11px; border-radius: 999px; background: rgba(13,13,13,.66); font-size: 12px; font-weight: 700; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; }
+.pf-badge span { font-weight: 500; opacity: .85; }
+.pf-play { position: absolute; z-index: 1; inset: 0; width: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; }
+.pf-pbtn { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); box-shadow: 0 10px 24px -8px rgba(0,0,0,.6); transition: transform .25s cubic-bezier(.23,1,.32,1), opacity .25s; }
+.pf-pbtn svg { width: 26px; height: 26px; margin-left: 4px; fill: var(--red-ui); }
+.pf-video.is-playing .pf-pbtn { opacity: 0; transform: scale(.8); }
+.pf-play:active .pf-pbtn { transform: scale(.94); }
+.pf-sound { position: absolute; z-index: 2; right: 12px; bottom: 12px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: none; place-items: center; background: rgba(13,13,13,.66); color: var(--cream); cursor: pointer; }
+.pf-sound svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pf-sound .spk { fill: currentColor; }
+.pf-sound .on, .pf-sound[aria-pressed="true"] .off { display: none; }
+.pf-sound[aria-pressed="true"] .on { display: inline; }
+.proof.is-auto .pf-play { display: none; }
+.proof.is-auto .pf-sound { display: grid; }
+.pf-play:focus-visible, .pf-sound:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+@media (hover: hover) and (pointer: fine) { .pf-play:hover .pf-pbtn { transform: scale(1.08); } }
+/* chat: ritagliata sul messaggio importante (i messaggi stanno in basso, quelli vecchi sfumano in alto) */
+.pf-chatbox { display: flex; align-items: center; justify-content: center; padding: 26px 18px; background: linear-gradient(160deg, var(--sky-1), var(--sky-2)); }
+.pf-chat { position: relative; z-index: 1; width: 100%; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: #141414; box-shadow: 0 26px 44px -20px rgba(13,35,70,.7); transform: rotate(-2deg); }
+.pf-chat-head { flex: none; display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px; border-bottom: 1px solid #262626; }
+.pf-chat-head p { margin: 0; display: grid; line-height: 1.25; }
+.pf-chat-head b { font-size: 16px; }
+.pf-chat-head span { font-size: 13px; color: rgba(251,248,225,.6); }
+.pf-av.ph { flex: none; width: 38px; height: 38px; padding: 0; border-radius: 50%; }
+.pf-msgs { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 14px 12px 16px; overflow: hidden; }
+.pf-chat.is-cut .pf-msgs { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 36px); mask-image: linear-gradient(to bottom, transparent, #000 36px); }
+.pf-msg { align-self: flex-start; max-width: 86%; margin: 0; padding: 10px 14px; border-radius: 20px 20px 20px 6px; background: #2B2B2B; font-size: 16px; line-height: 1.38; }
+.pf-msg.me { align-self: flex-end; border-radius: 20px 20px 6px 20px; background: var(--red-ui); }
+.pf-msg.key { font-size: 17px; }
+.pf-msg mark { padding: 1px 4px; border-radius: 4px; background: var(--sun-1); color: var(--ink); font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* testo della card */
+.pf-body { flex: 1; display: flex; flex-direction: column; padding: 20px 12px 10px; }
+.pf-num { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 10px; font-family: var(--display); text-transform: uppercase; line-height: 1; }
+.pf-from { font-size: clamp(28px, 7.4vw, 36px); color: var(--ink-soft); }
+.pf-arr { align-self: center; font-family: var(--font); font-size: 26px; font-weight: 700; color: var(--red); }
+.pf-to { display: inline-block; transform-origin: 0 100%; font-size: clamp(44px, 12vw, 60px); color: var(--red); }
+.pf-to small { margin-left: 5px; font-size: .46em; }
+.pf-metric { margin: 10px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.pf-who { margin: 18px 0 0; font-size: 15px; line-height: 1.4; color: var(--ink-soft); }
+.pf-who b { font-size: 17px; color: var(--ink); }
+.pf-quote { margin: 10px 0 18px; }
+.pf-quote p { margin: 0; font-size: 17px; line-height: 1.45; }
+.pf-quote p::before { content: "\201C"; margin-right: 2px; color: var(--red); font-weight: 700; }
+.pf-quote p::after { content: "\201D"; margin-left: 2px; color: var(--red); font-weight: 700; }
+.pf-prog { margin: auto 0 0; padding-top: 14px; border-top: 1px solid #DCD5AE; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.pf-prog .dur-ico { flex: none; color: var(--red-ui); }
+.pf-prog a { color: var(--red-ui); text-underline-offset: 3px; }
+/* pallini del carosello */
+.pf-dots { display: flex; justify-content: center; gap: 2px; margin-top: -6px; }
+.pf-dot { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.pf-dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: #CFC9A9; transition: width .3s cubic-bezier(.23,1,.32,1), background-color .3s; }
+.pf-dot[aria-current="true"]::before { width: 24px; background: var(--red); }
+.pf-dot:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; border-radius: 999px; }
+.pf-cta { margin-top: 26px; text-align: center; }
+.pf-cta .btn { width: 100%; min-height: 56px; font-size: 17px; }
+@media (min-width: 641px) { .pf-track { grid-auto-columns: 58%; gap: 16px; } }
+@media (min-width: 769px) {
+  .proof { padding-bottom: 120px; }
+  .pf-src { font-size: 16px; }
+  .pf-cta .btn { width: auto; padding: 0 40px; }
+}
+@media (min-width: 961px) {
+  .proof { padding-bottom: 140px; }
+  .pf-track { max-width: 1280px; margin: 56px auto 0; padding-bottom: 8px; grid-auto-columns: minmax(0, 1fr); gap: 24px; overflow: visible; scroll-snap-type: none; }
+  .pf-dots { display: none; }
+  .pf-body { padding: 24px 16px 12px; }
+  .pf-cta { margin-top: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-pbtn, .pf-dot::before { transition: none; }
 }
 
 /* ---------- QUIZ ---------- */

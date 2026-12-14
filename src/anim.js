@@ -201,6 +201,113 @@ export function setupReceive() {
   gsap.fromTo($('.rc-back', sec), { rotation: -15, yPercent: 6 }, { rotation: -4, yPercent: -6, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
 }
 
+/*
+  PROOF: carosello con i pallini su mobile, video delle card, entrata.
+  Video: parte da solo senza audio e in loop quando la card è visibile (si ferma quando esce).
+  Con "riduci movimento" o Data Saver resta il fotogramma con ▶ e parte solo al tocco.
+*/
+export function setupProof() {
+  const sec = $('.proof');
+  if (!sec) return;
+  const P = C.proof;
+  const track = $('.pf-track', sec);
+  const cards = $$('.pf-card', sec);
+  const dots = $$('.pf-dot', sec);
+
+  // pallini: seguono lo scorrimento e portano alla card toccata
+  let cur = -1;
+  const setDot = (i) => {
+    if (i === cur) return;
+    cur = i;
+    dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  };
+  const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : 1);
+  let raf = 0;
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const end = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+      setDot(end ? cards.length - 1 : Math.round(track.scrollLeft / step()));
+    });
+  }, { passive: true });
+  dots.forEach((d, i) => d.addEventListener('click', () => {
+    track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  setDot(0);
+
+  // chat lunga: si vede la parte finale e i messaggi più vecchi sfumano in alto
+  const cut = () => $$('.pf-chat', sec).forEach((ch) => {
+    const m = $('.pf-msgs', ch);
+    ch.classList.toggle('is-cut', !!m.firstElementChild && m.firstElementChild.getBoundingClientRect().top < m.getBoundingClientRect().top);
+  });
+  cut();
+  if (document.fonts) document.fonts.ready.then(cut);
+  window.addEventListener('resize', () => { cancelAnimationFrame(cut.raf); cut.raf = requestAnimationFrame(cut); });
+
+  // video
+  const auto = !reduce && !(navigator.connection && navigator.connection.saveData);
+  sec.classList.toggle('is-auto', auto);
+  const boxes = $$('.pf-video', sec);
+  boxes.forEach((box) => {
+    const v = $('video', box);
+    const load = () => { if (!v.getAttribute('src')) v.src = v.dataset.src; }; // il file si scarica solo quando serve
+    v.addEventListener('play', () => box.classList.add('is-playing'));
+    v.addEventListener('pause', () => box.classList.remove('is-playing'));
+    if (auto) {
+      inView(box, () => {
+        load();
+        v.play().catch(() => {});
+        return () => v.pause();
+      }, { amount: 0.6 });
+      const snd = $('.pf-sound', box);
+      snd.addEventListener('click', () => {
+        const on = v.muted; // true = sto accendendo l'audio
+        boxes.forEach((b) => { $('video', b).muted = true; $('.pf-sound', b).setAttribute('aria-pressed', 'false'); });
+        v.muted = !on;
+        snd.setAttribute('aria-pressed', String(on));
+        if (on) v.play().catch(() => {});
+      });
+    } else {
+      const btn = $('.pf-play', box);
+      btn.addEventListener('click', () => {
+        load();
+        if (v.paused) {
+          boxes.forEach((b) => { const o = $('video', b); if (o !== v) o.pause(); });
+          v.muted = false;
+          v.play().catch(() => {});
+        } else v.pause();
+      });
+      v.addEventListener('play', () => btn.setAttribute('aria-label', P.pause));
+      v.addEventListener('pause', () => btn.setAttribute('aria-label', P.play));
+      inView(box, () => () => v.pause());
+    }
+  });
+  if (reduce) return;
+
+  // entrata: lettere del titolo in ordine → card che salgono → il numero "dopo" arriva con un rimbalzo
+  const EASE_OUT = [0.22, 1, 0.36, 1];
+  const lts = $$('.pf-title .lt', sec);
+  lts.forEach((l) => { l.style.opacity = '0'; l.style.transform = 'translateY(105%)'; });
+  inView($('.pf-head', sec), () => {
+    animate(lts, { opacity: [0, 1], y: ['105%', '0%'] }, { duration: 0.5, delay: stagger(0.03, { startDelay: 0.05 }), ease: EASE_OUT });
+  }, { amount: 0.4 });
+  cards.forEach((c) => { c.style.opacity = '0'; });
+  inView(track, () => {
+    animate(cards, { opacity: [0, 1], y: [70, 0] }, { delay: stagger(0.12, { startDelay: 0.1 }), ...SPRING });
+  }, { amount: 0.15 });
+  cards.forEach((c, i) => {
+    const arr = $('.pf-arr', c);
+    const to = $('.pf-to', c);
+    arr.style.opacity = '0';
+    to.style.opacity = '0';
+    inView(c, () => {
+      const d = 0.45 + i * 0.1;
+      animate(arr, { opacity: [0, 1], x: [-14, 0] }, { duration: 0.35, delay: d, ease: EASE_OUT });
+      animate(to, { opacity: [0, 1], scale: [0.55, 1] }, { delay: d + 0.15, type: 'spring', bounce: 0.45, visualDuration: 0.45 });
+    }, { amount: 0.5 });
+  });
+}
+
 export function setupHomeHero() {
   const video = $('.hero-video');
   if (!video || reduce) return;

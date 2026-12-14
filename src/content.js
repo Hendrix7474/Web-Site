@@ -132,6 +132,61 @@ export const C = {
     cta: 'Scegli il tuo programma',
     ctaHref: 'programmi.html',
   },
+  // PROOF (home, dopo Cosa ricevi). Testi tra parentesi quadre = da definire con i dati veri.
+  // Ogni card: type 'video' | 'chat' | 'foto'. Si possono aggiungere altre card con la stessa forma.
+  proof: {
+    title: '[+7 cm di salto in 8 settimane]',
+    source: '[Da dove viene il dato: es. media di 00 atleti che hanno finito un programma, test a inizio e fine]',
+    listLabel: 'Risultati degli atleti',
+    progLabel: 'Con',
+    sound: 'Audio del video',
+    play: 'Guarda il video',
+    pause: 'Metti in pausa il video',
+    chatOf: 'Messaggi di',
+    dot: 'Storia',
+    cards: [
+      {
+        type: 'video',
+        // Video di ESEMPIO (quello della Hero): da sostituire con il video dell'atleta, 15–30 secondi.
+        video: 'media/hero-mobile.mp4',
+        poster: 'media/hero-poster-mobile.jpg',
+        length: '[0:00]',
+        name: '[Nome]', age: '[16] anni', team: '[Squadra, U17]',
+        program: '[Programma 1]', programHref: 'programma-1.html', duration: '[8] settimane',
+        metric: '[Salto verticale]', from: '[52]', to: '[60]', unit: 'cm',
+        quote: '[La sua frase, con le sue parole, anche imperfette]',
+      },
+      {
+        type: 'chat',
+        // Chat ricostruita con i messaggi veri (testo nitido e leggibile). In alternativa: image: 'media/chat.jpg'
+        chat: {
+          title: '[Nome]',
+          sub: '[Giorno del messaggio]',
+          messages: [
+            { from: 'atleta', text: '[Primo messaggio del ragazzo]' },
+            { from: 'atleta', text: '[Messaggio con la frase chiave evidenziata]', mark: 'frase chiave evidenziata' },
+            { from: 'coach', text: '[Risposta del coach]' },
+          ],
+        },
+        name: '[Nome]', age: '[15] anni', team: '[Squadra, U16]',
+        program: '[Programma 2]', programHref: 'programma-2.html', duration: '[6] settimane',
+        metric: '[Sprint 20 m]', from: '[3,45]', to: '[3,21]', unit: 's',
+        quote: '[La sua frase, con le sue parole, anche imperfette]',
+      },
+      {
+        type: 'foto',
+        photo: '', // es. 'media/atleta-3.jpg'
+        photoAlt: '[Descrizione della foto]',
+        photoLabel: '[Foto: l’atleta in campo con la sua squadra]',
+        name: '[Nome]', age: '[17] anni', team: '[Squadra, U18]',
+        program: '[Programma 3]', programHref: 'programma-3.html', duration: '[10] settimane',
+        metric: '[Minuti giocati a partita]', from: '[8]', to: '[22]', unit: 'min',
+        quote: '[La sua frase, con le sue parole, anche imperfette]',
+      },
+    ],
+    cta: 'Scegli il tuo programma',
+    ctaHref: 'programmi.html',
+  },
   problem: {
     title: 'Ti alleni tanto. Ma in campo non cambia niente.',
     points: ['Copi schede da TikTok senza un ordine', 'Fai sempre gli stessi esercizi', 'Non sai quando spingere e quando recuperare'],

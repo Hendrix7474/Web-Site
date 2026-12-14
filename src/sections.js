@@ -172,6 +172,66 @@ export function receive() {
 </section>`;
 }
 
+// PROOF (home, dopo Cosa ricevi): titolo col dato → card miste (video, chat, foto) → CTA.
+// Desktop: card affiancate. Mobile: carosello orizzontale con un pezzo della card successiva visibile.
+// Gerarchia nella card: contenuto visivo → numeri (prima → dopo) → nome e squadra → frase → programma.
+const pfSound = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>`;
+// evidenzia la frase chiave dentro un messaggio
+const pfMark = (t, m) => {
+  const k = m ? t.indexOf(m) : -1;
+  return k < 0 ? esc(t) : `${esc(t.slice(0, k))}<mark>${esc(m)}</mark>${esc(t.slice(k + m.length))}`;
+};
+function pfMedia(c) {
+  const P = C.proof;
+  if (c.type === 'video') {
+    return `<div class="pf-media pf-video">
+        <video muted loop playsinline preload="none" poster="${c.poster}" data-src="${c.video}" aria-label="Video di ${esc(c.name)}"></video>
+        <span class="pf-badge">Video <span>${esc(c.length)}</span></span>
+        <button type="button" class="pf-play" aria-label="${esc(P.play)}"><span class="pf-pbtn">${rcPlay}</span></button>
+        <button type="button" class="pf-sound" aria-pressed="false" aria-label="${esc(P.sound)}">${pfSound}</button>
+      </div>`;
+  }
+  if (c.type === 'chat') {
+    const ch = c.chat;
+    if (ch.image) return `<div class="pf-media"><img src="${ch.image}" alt="${esc(P.chatOf)} ${esc(c.name)}" loading="lazy" decoding="async"></div>`;
+    // la chat è un "ritaglio" appoggiato su un fondo colorato: resta pieno con pochi o tanti messaggi
+    return `<div class="pf-media pf-chatbox grain">
+        <div class="pf-chat" role="group" aria-label="${esc(P.chatOf)} ${esc(c.name)}">
+          <div class="pf-chat-head"><span class="ph pf-av" aria-hidden="true"></span><p><b>${esc(ch.title)}</b><span>${esc(ch.sub)}</span></p></div>
+          <div class="pf-msgs">${list(ch.messages, (m) => `<p class="pf-msg${m.from === 'coach' ? ' me' : ''}${m.mark ? ' key' : ''}">${pfMark(m.text, m.mark)}</p>`)}</div>
+        </div>
+      </div>`;
+  }
+  return `<div class="pf-media">${c.photo
+    ? `<img src="${c.photo}" alt="${esc(c.photoAlt)}" loading="lazy" decoding="async">`
+    : `<div class="ph sun grain">${esc(c.photoLabel)}</div>`}</div>`;
+}
+export function proof() {
+  const P = C.proof;
+  return `
+<section class="proof" id="risultati" aria-labelledby="pf-t">
+  <div class="wrap pf-head">
+    <h2 id="pf-t" class="pf-title paper">${letters(P.title)}</h2>
+    ${P.source ? `<p class="pf-src">${esc(P.source)}</p>` : ''}
+  </div>
+  <ul class="pf-track" aria-label="${esc(P.listLabel)}">
+    ${list(P.cards, (c) => `
+    <li class="pf-card">
+      ${pfMedia(c)}
+      <div class="pf-body">
+        <p class="pf-num"><span class="sr-only">${esc(c.metric)}: da ${esc(c.from)} a ${esc(c.to)} ${esc(c.unit)}</span><span class="pf-from" aria-hidden="true">${esc(c.from)}</span><span class="pf-arr" aria-hidden="true">→</span><span class="pf-to" aria-hidden="true">${esc(c.to)}<small>${esc(c.unit)}</small></span></p>
+        <p class="pf-metric" aria-hidden="true">${esc(c.metric)}</p>
+        <p class="pf-who"><b>${esc(c.name)}</b>, ${esc(c.age)} · ${esc(c.team)}</p>
+        <blockquote class="pf-quote"><p>${esc(c.quote)}</p></blockquote>
+        <p class="pf-prog">${clockIco}<span>${esc(P.progLabel)} <a href="${c.programHref}">${esc(c.program)}</a> · ${esc(c.duration)}</span></p>
+      </div>
+    </li>`)}
+  </ul>
+  <div class="pf-dots">${list(P.cards, (c, i) => `<button type="button" class="pf-dot" aria-label="${esc(P.dot)} ${i + 1} ${esc(C.quizOf)} ${P.cards.length}"></button>`)}</div>
+  <div class="wrap pf-cta"><a href="${P.ctaHref}" class="btn btn-red">${esc(P.cta)} <span class="arr" aria-hidden="true">→</span></a></div>
+</section>`;
+}
+
 // Sezione PROBLEMA (home, subito sotto la Hero): titolo → 3 situazioni → frase-ponte verso il Metodo
 const xIcon = `<svg class="pb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>`;
 export function problem() {
