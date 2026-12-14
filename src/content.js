@@ -62,6 +62,10 @@ export const C = {
   homeProgTitle: 'Programmi online',
   homeProgText: 'Tre percorsi da seguire dall’app. Scegli quello giusto o confrontali tutti.',
   homeAll: 'Tutti i programmi',
+  homeQuiz: 'Fai il quiz', homeQuizHref: 'programmi.html#quiz',
+  homeAllEnd: 'Vedi tutti i programmi',
+  billing: { label: 'Modalità di pagamento', once: 'One Time', monthly: 'Monthly', perMonth: '/mese' },
+  guarantee: { title: '[Garanzia]', text: '[Testo della garanzia da definire]' },
   homeMethodLink: 'Scopri il metodo',
   homeTeamLink: 'Conosci il team',
   login: 'Area riservata',
@@ -153,9 +157,9 @@ export const C = {
   buy: 'Acquista',
   progNote: 'Nomi, contenuti e prezzi sono segnaposto da sostituire con i vostri programmi.',
   programs: [
-    { slug: 'programma-1', goal: 'Forza', weeks: '[12 settimane]', level: '[Fascia d’età]', name: '[Programma 1]', desc: '[Per chi è e che risultato porta, in una frase.]', features: ['[X] settimane, [Y] sedute a settimana', 'Video di ogni esercizio', 'App e area riservata'], price: '[€00]', featured: false },
-    { slug: 'programma-2', goal: 'Velocità', weeks: '[12 settimane]', level: '[Fascia d’età]', name: '[Programma 2]', desc: '[Per chi è e che risultato porta, in una frase.]', features: ['[X] settimane, [Y] sedute a settimana', 'Video di ogni esercizio', 'App e area riservata'], price: '[€00]', featured: true },
-    { slug: 'programma-3', goal: 'Prevenzione', weeks: '[8 settimane]', level: '[Fascia d’età]', name: '[Programma 3]', desc: '[Per chi è e che risultato porta, in una frase.]', features: ['[X] settimane, [Y] sedute a settimana', 'Video di ogni esercizio', 'App e area riservata'], price: '[€00]', featured: false }
+    { slug: 'programma-1', goal: 'Forza', weeks: '[X] settimane', level: '[Fascia d’età]', name: '[Programma 1]', desc: '[Per chi è e che risultato porta, in una frase.]', features: ['[X] settimane, [Y] sedute a settimana', 'Video di ogni esercizio', 'App e area riservata'], price: '[€00]', priceMonthly: '[€00]', aim: '[Obiettivo del programma]', results: ['[Risultato 1]', '[Risultato 2]', '[Risultato 3]'], featured: false },
+    { slug: 'programma-2', goal: 'Velocità', weeks: '[X] settimane', level: '[Fascia d’età]', name: '[Programma 2]', desc: '[Per chi è e che risultato porta, in una frase.]', features: ['[X] settimane, [Y] sedute a settimana', 'Video di ogni esercizio', 'App e area riservata'], price: '[€00]', priceMonthly: '[€00]', aim: '[Obiettivo del programma]', results: ['[Risultato 1]', '[Risultato 2]', '[Risultato 3]'], featured: true },
+    { slug: 'programma-3', goal: 'Prevenzione', weeks: '[X] settimane', level: '[Fascia d’età]', name: '[Programma 3]', desc: '[Per chi è e che risultato porta, in una frase.]', features: ['[X] settimane, [Y] sedute a settimana', 'Video di ogni esercizio', 'App e area riservata'], price: '[€00]', priceMonthly: '[€00]', aim: '[Obiettivo del programma]', results: ['[Risultato 1]', '[Risultato 2]', '[Risultato 3]'], featured: false }
   ],
 
   quizTitle: 'Non sai da dove partire?',

@@ -292,6 +292,30 @@ export function setupPillars() {
   gsap.fromTo('.pillars .panel', { scale: 0.92, borderRadius: 48 }, { scale: 1, borderRadius: 24, ease: 'none', scrollTrigger: { trigger: '.pillars', start: 'top bottom', end: 'top 30%', scrub: true } });
 }
 
+/* Interruttore One Time / Monthly: cambia i prezzi di tutte le card (frecce sinistra/destra da tastiera). */
+export function setupBilling() {
+  const t = $('.bill-toggle');
+  if (!t) return;
+  const btns = $$('button', t);
+  const set = (mode, focus = false) => {
+    if (t.dataset.mode === mode) return;
+    t.dataset.mode = mode;
+    btns.forEach((b) => { const on = b.dataset.mode === mode; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    $$('.hp .price').forEach((pr) => {
+      const v = $('.pv', pr);
+      v.textContent = v.dataset[mode];
+      $('.per', pr).hidden = mode !== 'monthly';
+      if (!reduce) animate(pr, { opacity: [0, 1], y: [10, 0] }, { duration: 0.28, ease: EASE });
+    });
+  };
+  btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.mode)));
+  t.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    set(t.dataset.mode === 'monthly' ? 'once' : 'monthly', true);
+  });
+}
+
 /* Program cards: deal in, straighten on hover. Optional goal filter on the listing page. */
 export function setupPrograms() {
   $$('.cards').forEach((wrap) => {

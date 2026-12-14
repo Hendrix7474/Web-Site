@@ -202,6 +202,59 @@ export function progCard(p, i) {
 </article>`;
 }
 
+// Sezione PROGRAMMI della home (stile carte già esistente): titolo → bottoni "Tutti i programmi" / "Fai il quiz"
+// → interruttore One Time / Monthly → 3 card (quella evidenziata al centro) → garanzia → "Vedi tutti i programmi"
+const clockIco = '<svg class="dur-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const shieldIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>';
+function homeProgCard(p, i) {
+  const b = C.billing;
+  return `
+<article class="prog${p.featured ? ' featured' : ''}" data-goal="${esc(p.goal)}" data-rot="${ROT[i % 3]}">
+  <div class="top"><span>${esc(p.level)} · ${esc(p.goal)}</span>${p.featured ? `<span class="badge">${esc(C.featured)}</span>` : ''}</div>
+  <h3 class="display d3"><a href="${p.slug}.html" class="card-link">${esc(p.name)}</a></h3>
+  <p class="aim">${esc(p.aim)}</p>
+  <p class="dur">${clockIco}<span>${esc(p.weeks)}</span></p>
+  <ul>${list(p.results, (r) => `<li>${esc(r)}</li>`)}</ul>
+  <div class="price"><span class="pv" data-once="${esc(p.price)}" data-monthly="${esc(p.priceMonthly)}">${esc(p.price)}</span><small class="per" hidden>${esc(b.perMonth)}</small></div>
+  <div class="prog-actions">
+    <a href="${p.slug}.html" class="btn ${p.featured ? 'btn-ink' : 'btn-red'}">${esc(C.details)}</a>
+  </div>
+</article>`;
+}
+
+export function homePrograms() {
+  const b = C.billing;
+  return `
+<section id="programmi" class="programs hp" aria-labelledby="prog-t">
+  <div class="wrap">
+    <div class="prog-head">
+      <div class="ph peek sun grain" aria-hidden="true"></div>
+      <h2 id="prog-t" class="display big paper">${list(C.homeProgTitle.split(' '), (w) => `<span class="ln"><span>${esc(w)}</span></span>`)}</h2>
+      <div class="reveal">
+        <p class="lead soft">${esc(C.homeProgText)}</p>
+        <div class="hp-actions">
+          <a href="programmi.html" class="btn btn-line">${esc(C.homeAll)} <span class="arr" aria-hidden="true">→</span></a>
+          <a href="${C.homeQuizHref}" class="btn btn-line">${esc(C.homeQuiz)} <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="billing">
+      <div class="bill-toggle" role="radiogroup" aria-label="${esc(b.label)}" data-mode="once">
+        <span class="bill-thumb" aria-hidden="true"></span>
+        <button type="button" role="radio" aria-checked="true" data-mode="once">${esc(b.once)}</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="monthly">${esc(b.monthly)}</button>
+      </div>
+    </div>
+    <div class="cards">${list(C.programs, homeProgCard)}</div>
+    <div class="guarantee">
+      <span class="g-ico">${shieldIco}</span>
+      <p><b>${esc(C.guarantee.title)}</b> ${esc(C.guarantee.text)}</p>
+    </div>
+    <div class="hp-end"><a href="programmi.html" class="btn btn-line">${esc(C.homeAllEnd)} <span class="arr" aria-hidden="true">→</span></a></div>
+  </div>
+</section>`;
+}
+
 export function programsBlock({ home = false } = {}) {
   const listing = !home;
   return `
