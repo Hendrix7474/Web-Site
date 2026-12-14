@@ -70,6 +70,43 @@ export function pageHero(key, photo = '[Foto]') {
 </section>`;
 }
 
+// Sezione METODO (home, sotto Problema): titolo → intro → 4 principi → timeline (opzionale) → CTA outline
+const ICONS = {
+  phases: '<path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M3 20h18"/>',
+  ball: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/><path d="M5.6 5.6c3.2 3.2 3.2 9.6 0 12.8M18.4 5.6c-3.2 3.2-3.2 9.6 0 12.8"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/>',
+  chart: '<path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-7"/><path d="M15 7h5v5"/>',
+};
+const mIcon = (k) => `<svg class="m-ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+
+export function methodTimeline(t) {
+  if (!t) return '';
+  return `
+    <div class="m-time">
+      <p class="m-time-label">${t.label.split(' · ').map((x) => `<span>${esc(x)}</span>`).join('<span class="m-sep" aria-hidden="true"> · </span>')}</p>
+      <div class="m-steps" style="--n:${t.steps.length}">
+        <span class="m-line" aria-hidden="true"></span>
+        <ol class="m-ol">${list(t.steps, (s, i) => `<li class="m-step" style="--i:${i}"><span class="m-dot" aria-hidden="true"></span><strong>${esc(s.name)}</strong><span class="m-wk">${esc(s.weeks)}</span><span class="m-tx">${esc(s.text)}</span></li>`)}</ol>
+      </div>
+    </div>`;
+}
+
+export function method() {
+  const m = C.method;
+  return `
+<section class="method" id="metodo" aria-labelledby="method-t">
+  <div class="wrap method-in">
+    <h2 id="method-t" class="sec-title method-title">${esc(m.title)}</h2>
+    <p class="method-intro">${esc(m.intro)}</p>
+    <ul class="m-grid">
+      ${list(m.principles, (p) => `<li class="m-card">${mIcon(p.icon)}<div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div></li>`)}
+    </ul>
+    ${methodTimeline(m.timeline)}
+    <div class="m-cta"><a href="${m.ctaHref}" class="btn-outline">${esc(m.cta)}</a></div>
+  </div>
+</section>`;
+}
+
 // Sezione PROBLEMA (home, subito sotto la Hero): titolo → 3 situazioni → frase-ponte verso il Metodo
 const xIcon = `<svg class="pb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>`;
 export function problem() {

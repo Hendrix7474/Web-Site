@@ -68,6 +68,27 @@ export const C = {
   navCta: 'Trova il tuo programma',
 
   // Home hero (testi provvisori)
+  method: {
+    title: 'Ogni settimana sai esattamente cosa fare.',
+    intro: 'Non esercizi a caso: ogni programma è costruito per portarti da dove sei a dove vuoi arrivare.',
+    principles: [
+      { icon: 'phases', title: 'Organizzato a fasi', text: 'Ogni fase ha uno scopo e prepara la successiva.' },
+      { icon: 'ball', title: 'Fatto per il basket', text: 'Salto, velocità, contatti: quello che ti serve in campo.' },
+      { icon: 'calendar', title: 'Si incastra con la squadra', text: 'Palestra e lavoro atletico convivono con allenamenti e partite.' },
+      { icon: 'chart', title: 'Progressi misurabili', text: 'Test periodici per vedere quanto migliori.' },
+    ],
+    // OPZIONALE. Dati SEGNAPOSTO: da sostituire con un programma reale. Per togliere la timeline: timeline: null
+    timeline: {
+      label: 'Esempio: programma pre-stagione · 8 settimane',
+      steps: [
+        { name: 'Base', weeks: 'Sett. 1–2', text: 'Fondamenta e prevenzione' },
+        { name: 'Forza', weeks: 'Sett. 3–4', text: 'Più solido nei contatti' },
+        { name: 'Esplosività', weeks: 'Sett. 5–6', text: 'Salti più in alto' },
+        { name: 'Picco', weeks: 'Sett. 7–8', text: 'Pronto per la stagione' },
+      ],
+    },
+    cta: 'Scopri i programmi', ctaHref: 'programmi.html',
+  },
   problem: {
     title: 'Ti alleni tanto. Ma in campo non cambia niente.',
     points: ['Copi schede da TikTok senza un ordine', 'Fai sempre gli stessi esercizi', 'Non sai quando spingere e quando recuperare'],

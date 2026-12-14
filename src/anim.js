@@ -18,6 +18,36 @@ const ROT = [-7, 5, -4, 8];
   Each step lasts 0.4s with an ease-out cubic curve; steps start 0.14s apart.
   It waits for the web fonts (max 0.8s) so it plays on the final text, not on a fallback font.
 */
+// METODO: le card compaiono una dopo l'altra quando entrano nello schermo (80ms tra quelle che entrano insieme);
+// la linea della timeline si disegna da sinistra a destra (dall'alto in basso su mobile), poi i punti.
+export function setupMethod() {
+  const sec = $('.method');
+  if (!sec || reduce) return;
+  const E = { duration: 0.4, ease: [0.33, 1, 0.68, 1] };
+  const cards = Array.from(sec.querySelectorAll('.m-card'));
+  cards.forEach((c) => { c.style.opacity = '0'; });
+  let batch = 0; let resetQueued = false;
+  cards.forEach((c) => inView(c, () => {
+    animate(c, { opacity: [0, 1], y: [20, 0] }, { ...E, delay: batch * 0.08 });
+    batch += 1;
+    if (!resetQueued) { resetQueued = true; requestAnimationFrame(() => { batch = 0; resetQueued = false; }); }
+  }, { amount: 0.4 }));
+
+  const tl = $('.m-steps', sec);
+  if (tl) {
+    const line = $('.m-line', tl);
+    const steps = Array.from(tl.querySelectorAll('.m-step'));
+    const vertical = () => window.matchMedia('(max-width: 768px)').matches;
+    line.style.transform = vertical() ? 'scaleY(0)' : 'scaleX(0)';
+    steps.forEach((s) => { s.style.opacity = '0'; });
+    inView(tl, () => {
+      const v = vertical();
+      animate(line, v ? { scaleY: [0, 1] } : { scaleX: [0, 1] }, { duration: 0.9, ease: [0.65, 0, 0.35, 1] });
+      animate(steps, { opacity: [0, 1], [v ? 'x' : 'y']: [v ? -8 : 10, 0] }, { ...E, delay: stagger(0.9 / steps.length, { startDelay: 0.1 }) });
+    }, { amount: 0.5 });
+  }
+}
+
 // PROBLEMA: entra quando è sullo schermo. Titolo → tre punti (80ms l'uno dall'altro) → frase-ponte.
 export function setupProblem() {
   const sec = $('.problem');
