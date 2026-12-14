@@ -268,6 +268,25 @@ export function homeAbout() {
 </section>`;
 }
 
+// FAQ (home, dopo Chi siamo): titolo → domande a fisarmonica (tutta la riga si tocca) → risposte brevi → CTA.
+// Una colonna centrata larga circa 700px; su mobile a tutta larghezza.
+export function homeFaq() {
+  return `
+<section class="hfaq" id="domande" aria-labelledby="hf-t">
+  <div class="wrap">
+    <h2 id="hf-t" class="hf-title paper">${letters(C.faqTitle)}</h2>
+    <div class="hf-list">
+      ${list(C.faq, (f, i) => `
+      <div class="hf-item">
+        <h3 class="hf-h"><button type="button" class="hf-q" id="hf-q${i}" aria-expanded="false" aria-controls="hf-a${i}"><span>${esc(f.q)}</span><span class="hf-ico" aria-hidden="true"></span></button></h3>
+        <div class="hf-a" id="hf-a${i}" role="region" aria-labelledby="hf-q${i}"><div class="hf-in"><p>${esc(f.a)}${f.link ? ` <a href="${f.link.href}">${esc(f.link.label)} →</a>` : ''}</p></div></div>
+      </div>`)}
+    </div>
+    <div class="hf-cta"><a href="${C.homeFaqHref}" class="btn btn-red">${esc(C.homeFaqCta)} <span class="arr" aria-hidden="true">→</span></a></div>
+  </div>
+</section>`;
+}
+
 // Sezione PROBLEMA (home, subito sotto la Hero): titolo → 3 situazioni → frase-ponte verso il Metodo
 const xIcon = `<svg class="pb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>`;
 export function problem() {

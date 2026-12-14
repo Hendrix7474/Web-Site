@@ -311,12 +311,21 @@ export const C = {
   proDone: 'Anteprima: il modulo verrà collegato al servizio email quando il sito sarà online.',
 
   faqTitle: 'Domande frequenti',
+  // Domande che possono fermare l'acquisto: tutte nella home (fisarmonica) e nella pagina Domande; la pagina Programmi mostra le prime 3.
+  // Risposte brevi, 1–3 righe. Tra parentesi quadre = da definire. link (opzionale) = collegamento in fondo alla risposta.
   faq: [
+    { q: 'Funziona anche se mi alleno già con la squadra?', a: 'Sì: palestra e lavoro atletico convivono con allenamenti e partite. [Come si organizza la settimana quando giochi]' },
+    { q: 'Quanto tempo mi prende a settimana?', a: '[Quante sedute a settimana e quanto dura ciascuna]' },
+    { q: 'Serve la palestra o dell’attrezzatura?', a: '[Da definire per ogni programma: attrezzatura necessaria.]' },
+    { q: 'È adatto alla mia età? Rischio di farmi male?', a: '[Per che età sono i programmi.] I carichi crescono solo quando il movimento è pulito, con una progressione pensata per l’età.' },
+    { q: 'Non so quale programma fa per me. Come scelgo?', a: 'Fai il quiz: tre domande e ti indichiamo il programma più adatto.', link: { label: 'Fai il quiz', href: 'programmi.html#quiz' } },
     { q: 'Come ricevo il programma dopo l’acquisto?', a: 'Subito dopo il pagamento ricevi l’accesso all’area riservata e all’app, dove trovi schede e video.' },
-    { q: 'Per che età sono i programmi?', a: '[Da definire per ogni programma.]' },
-    { q: 'Serve la palestra?', a: '[Da definire per ogni programma: attrezzatura necessaria.]' },
-    { q: 'Posso chiedere il rimborso?', a: '[Inserire la politica di rimborso.]' }
+    { q: 'Posso pagare un mese alla volta?', a: 'Sì, puoi scegliere tra pagamento unico e mensile. [Come si disdice il mensile]' },
+    { q: 'E se non funziona per me? Posso avere un rimborso?', a: '[Garanzia e politica di rimborso, in 1–3 righe]' }
   ],
+  homeFaqCta: 'Scegli il tuo programma',
+  homeFaqHref: 'programmi.html',
+
 
   ctaTitle: 'Il prossimo passo lo fai oggi',
   ctaBtn: 'Scegli il programma',

@@ -307,8 +307,8 @@ body[data-page="home"] .site-head:not(.is-solid), body:not([data-page]) .site-he
 .rc-panel { max-width: 1424px; margin: 0 auto; overflow: hidden; background: var(--black); color: var(--cream); border-radius: 20px; padding: 40px 20px 44px; } /* la carta dietro al telefono non esce dal pannello */
 .rc-top { display: grid; grid-template-areas: "title" "visual" "list"; gap: 28px; }
 .rc-title { grid-area: title; margin: 0; color: var(--red); font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(50px, 14.4vw, 112px); line-height: 1.1; letter-spacing: -.005em; text-wrap: balance; } /* resta sotto la headline della Hero */
-.rc-title .lw, .pf-title .lw, .ab-title .lw { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: .18em .04em .08em; margin: -.18em -.04em -.08em; }
-.rc-title .lt, .pf-title .lt, .ab-title .lt { display: inline-block; }
+.rc-title .lw, .pf-title .lw, .ab-title .lw, .hf-title .lw { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: .18em .04em .08em; margin: -.18em -.04em -.08em; }
+.rc-title .lt, .pf-title .lt, .ab-title .lt, .hf-title .lt { display: inline-block; }
 /* telefono */
 .rc-visual { grid-area: visual; position: relative; display: grid; place-items: center; padding: 18px 0 10px; }
 .rc-back { position: absolute; left: 50%; top: 50%; width: min(250px, 64vw); aspect-ratio: 4 / 5; margin: calc(min(250px, 64vw) * -.625) 0 0 calc(min(250px, 64vw) * -.68); border-radius: 22px; transform: rotate(-8deg); box-shadow: 0 30px 60px -24px rgba(0,0,0,.7); }
@@ -543,6 +543,41 @@ html.has-dialog { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ab-photo, .ab-photo.is-on, .ab-person, .ab-person.is-on, .ab-arrow { transition: none; }
+}
+
+/* ---------- FAQ (home, dopo Chi siamo) ----------
+   Fondo crema. Gerarchia: titolo → domande → risposte → CTA. Fisarmonica in una colonna di circa 700px;
+   la risposta si apre animando l'altezza (grid 0fr → 1fr) e, chiusa, non si legge né si raggiunge col tasto Tab. */
+.hfaq { padding: 8px 0 96px; }
+.hf-title { margin: 0; text-align: center; color: var(--red); font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 12vw, 88px); line-height: 1.1; letter-spacing: -.005em; text-wrap: balance; }
+.hf-list { max-width: 700px; margin: 32px auto 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.hf-item + .hf-item { border-top: 1px solid rgba(17,17,17,.16); }
+.hf-h { margin: 0; font: inherit; }
+.hf-q { width: 100%; min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border: 0; background: none; color: var(--ink); font: 700 18px/1.35 var(--font); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .2s; }
+.hf-ico { position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink); transition: transform .35s cubic-bezier(.22,1,.36,1), background-color .25s, border-color .25s; }
+.hf-ico::before, .hf-ico::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; border-radius: 1px; background: var(--ink); transition: background-color .25s; }
+.hf-ico::after { transform: rotate(90deg); }
+.hf-item.is-open .hf-ico { transform: rotate(135deg); background: var(--red-ui); border-color: var(--red-ui); }
+.hf-item.is-open .hf-ico::before, .hf-item.is-open .hf-ico::after { background: var(--cream); }
+@media (hover: hover) and (pointer: fine) { .hf-q:hover { color: var(--red-ui); } .hf-q:hover .hf-ico { border-color: var(--red-ui); } }
+.hf-q:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; border-radius: 6px; }
+.hf-a { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .35s cubic-bezier(.22,1,.36,1), visibility 0s linear .35s; }
+.hf-item.is-open .hf-a { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .4s cubic-bezier(.22,1,.36,1), visibility 0s; }
+.hf-in { min-height: 0; overflow: hidden; }
+.hf-in p { margin: 0; padding: 0 8px 22px 0; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+.hf-in a { color: var(--red-ui); font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
+.hf-cta { margin-top: 36px; text-align: center; }
+.hf-cta .btn { width: 100%; min-height: 56px; font-size: 17px; }
+@media (min-width: 769px) {
+  .hfaq { padding-bottom: 120px; }
+  .hf-list { margin-top: 44px; }
+  .hf-q { min-height: 76px; font-size: 20px; }
+  .hf-in p { padding-right: 52px; }
+  .hf-cta { margin-top: 44px; }
+  .hf-cta .btn { width: auto; padding: 0 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hf-a, .hf-item.is-open .hf-a, .hf-ico, .hf-ico::before, .hf-ico::after, .hf-q { transition: none; }
 }
 
 /* ---------- QUIZ ---------- */

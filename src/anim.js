@@ -359,6 +359,35 @@ export function setupAbout() {
   }, { amount: 0.25 });
 }
 
+/*
+  FAQ (home): ogni domanda apre e chiude la sua risposta (se ne possono aprire più di una).
+  L'apertura è una transizione CSS dell'altezza; con "riduci movimento" è immediata.
+  Entrata: lettere del titolo in ordine, poi le domande una dopo l'altra e il bottone.
+*/
+export function setupHomeFaq() {
+  const sec = $('.hfaq');
+  if (!sec) return;
+  $$('.hf-q', sec).forEach((q) => q.addEventListener('click', () => {
+    const item = q.closest('.hf-item');
+    const on = !item.classList.contains('is-open');
+    item.classList.toggle('is-open', on);
+    q.setAttribute('aria-expanded', String(on));
+  }));
+  if (reduce) return;
+
+  const EASE_OUT = [0.22, 1, 0.36, 1];
+  const lts = $$('.hf-title .lt', sec);
+  const items = [...$$('.hf-item', sec), $('.hf-cta', sec)];
+  lts.forEach((l) => { l.style.opacity = '0'; l.style.transform = 'translateY(105%)'; });
+  items.forEach((el) => { el.style.opacity = '0'; });
+  inView($('.hf-title', sec), () => {
+    animate(lts, { opacity: [0, 1], y: ['105%', '0%'] }, { duration: 0.5, delay: stagger(0.035, { startDelay: 0.05 }), ease: EASE_OUT });
+  }, { amount: 0.5 });
+  inView($('.hf-list', sec), () => {
+    animate(items, { opacity: [0, 1], y: [18, 0] }, { duration: 0.45, delay: stagger(0.05, { startDelay: 0.15 }), ease: EASE_OUT });
+  }, { amount: 0.15 });
+}
+
 export function setupHomeHero() {
   const video = $('.hero-video');
   if (!video || reduce) return;
