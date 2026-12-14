@@ -120,14 +120,24 @@ export function method() {
 const xIcon = `<svg class="pb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>`;
 export function problem() {
   const p = C.problem;
+  const [t1, t2] = p.title.split(/(?<=\.)\s+/); // "Ti alleni tanto." / "Ma in campo non cambia niente."
   return `
 <section class="problem" aria-labelledby="problem-t">
+  <svg class="pb-ball" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="270"/><path d="M30 300h540M300 30v540"/><path d="M110 110c100 100 100 280 0 380M490 110c-100 100-100 280 0 380"/></svg>
   <div class="wrap problem-in">
-    <h2 id="problem-t" class="problem-title">${p.title.split(/(?<=\.)\s+/).map((t) => `<span>${esc(t)}</span>`).join(' ')}</h2>
-    <ul class="problem-list">
-      ${list(p.points, (t) => `<li>${xIcon}<span>${esc(t)}</span></li>`)}
-    </ul>
-    <p class="problem-bridge">${esc(p.bridge[0])} <strong>${esc(p.bridge[1])}</strong></p>
+    <div class="pb-stage">
+      <h2 id="problem-t" class="problem-title">
+        <span class="pb-w1"><span class="pb-in">${esc(t1)}</span></span>
+        <span class="pb-w2"><span class="pb-in paper">${esc(t2)}</span></span>
+      </h2>
+      <div class="pb-card" aria-hidden="true"><div class="ph grain pb-photo"><span>[Foto]</span></div></div>
+    </div>
+    <div class="pb-side">
+      <ul class="problem-list">
+        ${list(p.points, (t) => `<li>${xIcon}<span>${esc(t)}</span></li>`)}
+      </ul>
+      <p class="problem-bridge">${esc(p.bridge[0])} <strong>${esc(p.bridge[1])}</strong></p>
+    </div>
   </div>
 </section>`;
 }

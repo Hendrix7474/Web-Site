@@ -104,16 +104,26 @@ export function setupMethod() {
 export function setupProblem() {
   const sec = $('.problem');
   if (!sec || reduce) return;
-  const title = $('.problem-title', sec);
-  const items = Array.from(sec.querySelectorAll('.problem-list li'));
+  const E = { duration: 0.45, ease: [0.33, 1, 0.68, 1] };
+  const [w1, w2] = $$('.problem-title .pb-in', sec);
+  const photo = $('.pb-photo', sec);
+  const items = $$('.problem-list li', sec);
   const bridge = $('.problem-bridge', sec);
-  [title, ...items, bridge].forEach((el) => { el.style.opacity = '0'; });
-  const E = { duration: 0.4, ease: [0.33, 1, 0.68, 1] };
+  [w1, w2, photo, ...items, bridge].forEach((el) => { el.style.opacity = '0'; });
+  // entrata: "Ti alleni tanto." → la foto si inclina al suo posto → "Ma in campo…" sale → i tre punti (80ms) → frase-ponte
   inView(sec, () => {
-    animate(title, { opacity: [0, 1], y: [24, 0] }, E);
-    animate(items, { opacity: [0, 1], y: [16, 0] }, { ...E, delay: stagger(0.08, { startDelay: 0.2 }) });
-    animate(bridge, { opacity: [0, 1], y: [16, 0] }, { ...E, delay: 0.2 + items.length * 0.08 + 0.12 });
-  }, { amount: 0.35 });
+    animate(w1, { opacity: [0, 1], x: [-40, 0] }, E);
+    animate(photo, { opacity: [0, 1], y: [60, 0], rotate: [-8, 0] }, { type: 'spring', bounce: 0.3, visualDuration: 0.6, delay: 0.1 });
+    animate(w2, { opacity: [0, 1], y: [40, 0] }, { ...E, delay: 0.25 });
+    const t = 0.55;
+    animate(items, { opacity: [0, 1], y: [16, 0] }, { ...E, duration: 0.4, delay: stagger(0.08, { startDelay: t }) });
+    animate(bridge, { opacity: [0, 1], y: [16, 0] }, { ...E, duration: 0.4, delay: t + items.length * 0.08 + 0.12 });
+  }, { amount: 0.3 });
+  // mentre si scorre: le parole scivolano in direzioni opposte e la foto ruota appena (come la vecchia sezione)
+  const st = { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true };
+  gsap.fromTo($('.pb-w1', sec), { xPercent: -5 }, { xPercent: 4, ease: 'none', scrollTrigger: st });
+  gsap.fromTo($('.pb-w2', sec), { xPercent: 5 }, { xPercent: -3, ease: 'none', scrollTrigger: { ...st } });
+  gsap.fromTo($('.pb-card', sec), { rotation: 4, y: 10 }, { rotation: 8, y: -10, ease: 'none', scrollTrigger: { ...st } });
 }
 
 export function setupHeroIntro() {
