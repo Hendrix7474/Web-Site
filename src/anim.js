@@ -388,6 +388,45 @@ export function setupHomeFaq() {
   }, { amount: 0.15 });
 }
 
+/*
+  FINALE (home): il video della Hero, tinto di rosso, si scarica e parte solo vicino allo schermo e si ferma quando esce;
+  mentre arrivi in fondo si avvicina piano (da 1.15 a 1). Con "riduci movimento" o Data Saver resta il fotogramma fermo.
+  Entrata: lettere del titolo in ordine → sintesi → bottone che arriva con un piccolo rimbalzo → rassicurazione.
+*/
+export function setupFinal() {
+  const sec = $('.final');
+  if (!sec) return;
+  const v = $('.fn-video', sec);
+  if (v) {
+    const small = window.matchMedia('(max-width: 768px)').matches;
+    const auto = !reduce && !(navigator.connection && navigator.connection.saveData);
+    inView(sec, () => {
+      if (!v.getAttribute('poster')) v.poster = small ? v.dataset.posterMobile : v.dataset.poster;
+      if (!auto) return undefined;
+      if (!v.getAttribute('src')) v.src = small ? v.dataset.srcMobile : v.dataset.src;
+      v.play().catch(() => {});
+      return () => v.pause();
+    }, { margin: '200px 0px 200px 0px' });
+    if (auto) gsap.fromTo(v, { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  }
+  if (reduce) return;
+
+  const EASE_OUT = [0.22, 1, 0.36, 1];
+  const lts = $$('.fn-title .lt', sec);
+  const proof = $('.fn-proof', sec);
+  const cta = $('.fn-cta', sec);
+  const note = $('.fn-reassure', sec);
+  lts.forEach((l) => { l.style.opacity = '0'; l.style.transform = 'translateY(105%)'; });
+  [proof, cta, note].forEach((el) => { el.style.opacity = '0'; });
+  inView($('.fn-body', sec), () => {
+    animate(lts, { opacity: [0, 1], y: ['105%', '0%'] }, { duration: 0.5, delay: stagger(0.03, { startDelay: 0.05 }), ease: EASE_OUT });
+    const t = 0.05 + lts.length * 0.03;
+    animate(proof, { opacity: [0, 1], y: [14, 0] }, { duration: 0.5, delay: t, ease: EASE_OUT });
+    animate(cta, { opacity: [0, 1], scale: [0.85, 1] }, { delay: t + 0.15, type: 'spring', bounce: 0.4, visualDuration: 0.5 });
+    animate(note, { opacity: [0, 1] }, { duration: 0.5, delay: t + 0.35 });
+  }, { amount: 0.35 });
+}
+
 export function setupHomeHero() {
   const video = $('.hero-video');
   if (!video || reduce) return;

@@ -287,6 +287,24 @@ export function homeFaq() {
 </section>`;
 }
 
+// FINALE (home, dopo le FAQ): pannello rosso, tutto centrato. Titolo → bottone → sintesi → rassicurazione.
+// Sotto i testi gira il video della Hero tinto di rosso (parte solo quando si vede; con "riduci movimento" resta il fotogramma).
+export function final() {
+  const f = C.final;
+  return `
+<section class="final" aria-labelledby="fn-t">
+  <div class="fn-panel">
+    ${f.video ? `<video class="fn-video" muted loop playsinline preload="none" aria-hidden="true" data-src="${f.video}" data-src-mobile="${f.videoMobile}" data-poster="${f.poster}" data-poster-mobile="${f.posterMobile}"></video>` : ''}
+    <div class="fn-body">
+      <h2 id="fn-t" class="fn-title paper">${letters(f.title)}</h2>
+      <p class="fn-proof">${esc(f.proof)}</p>
+      <div class="fn-cta"><a href="${f.ctaHref}" class="btn fn-btn">${esc(f.cta)} <span class="arr" aria-hidden="true">→</span></a></div>
+      <p class="fn-reassure">${list(f.reassure, (r) => `<span>${rcCheck}${esc(r)}</span>`)}</p>
+    </div>
+  </div>
+</section>`;
+}
+
 // Sezione PROBLEMA (home, subito sotto la Hero): titolo → 3 situazioni → frase-ponte verso il Metodo
 const xIcon = `<svg class="pb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>`;
 export function problem() {

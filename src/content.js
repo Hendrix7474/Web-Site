@@ -200,6 +200,19 @@ export const C = {
     cta: 'Chi siamo',
     ctaHref: 'chi-siamo.html',
   },
+  // FINALE (home, dopo le FAQ): chiusura su fondo rosso. Testi tra parentesi quadre = da definire.
+  final: {
+    title: '[Più esplosivo, da questa stagione]', // la promessa della Hero, con parole nuove
+    proof: '[La prova più forte o la garanzia in una riga: es. +7 cm di salto in media in 8 settimane]',
+    cta: 'Scegli il tuo programma',
+    ctaHref: 'programmi.html',
+    reassure: ['[Soddisfatto o rimborsato]', 'Inizi subito'],
+    // Sfondo in movimento: lo stesso video della Hero, tinto di rosso, per chiudere il cerchio. Per toglierlo: video: ''
+    video: 'media/hero.mp4',
+    videoMobile: 'media/hero-mobile.mp4',
+    poster: 'media/hero-poster.jpg',
+    posterMobile: 'media/hero-poster-mobile.jpg',
+  },
   problem: {
     title: 'Ti alleni tanto. Ma in campo non cambia niente.',
     points: ['Copi schede da TikTok senza un ordine', 'Fai sempre gli stessi esercizi', 'Non sai quando spingere e quando recuperare'],

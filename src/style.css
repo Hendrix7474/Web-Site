@@ -307,8 +307,8 @@ body[data-page="home"] .site-head:not(.is-solid), body:not([data-page]) .site-he
 .rc-panel { max-width: 1424px; margin: 0 auto; overflow: hidden; background: var(--black); color: var(--cream); border-radius: 20px; padding: 40px 20px 44px; } /* la carta dietro al telefono non esce dal pannello */
 .rc-top { display: grid; grid-template-areas: "title" "visual" "list"; gap: 28px; }
 .rc-title { grid-area: title; margin: 0; color: var(--red); font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(50px, 14.4vw, 112px); line-height: 1.1; letter-spacing: -.005em; text-wrap: balance; } /* resta sotto la headline della Hero */
-.rc-title .lw, .pf-title .lw, .ab-title .lw, .hf-title .lw { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: .18em .04em .08em; margin: -.18em -.04em -.08em; }
-.rc-title .lt, .pf-title .lt, .ab-title .lt, .hf-title .lt { display: inline-block; }
+.rc-title .lw, .pf-title .lw, .ab-title .lw, .hf-title .lw, .fn-title .lw { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: .18em .04em .08em; margin: -.18em -.04em -.08em; }
+.rc-title .lt, .pf-title .lt, .ab-title .lt, .hf-title .lt, .fn-title .lt { display: inline-block; }
 /* telefono */
 .rc-visual { grid-area: visual; position: relative; display: grid; place-items: center; padding: 18px 0 10px; }
 .rc-back { position: absolute; left: 50%; top: 50%; width: min(250px, 64vw); aspect-ratio: 4 / 5; margin: calc(min(250px, 64vw) * -.625) 0 0 calc(min(250px, 64vw) * -.68); border-radius: 22px; transform: rotate(-8deg); box-shadow: 0 30px 60px -24px rgba(0,0,0,.7); }
@@ -578,6 +578,34 @@ html.has-dialog { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hf-a, .hf-item.is-open .hf-a, .hf-ico, .hf-ico::before, .hf-ico::after, .hf-q { transition: none; }
+}
+
+/* ---------- FINALE (home, dopo le FAQ) ----------
+   Pannello rosso del brand (rosso scuro: il testo crema piccolo resta leggibile), tutto centrato.
+   Gerarchia: titolo → bottone crema pieno → sintesi → rassicurazione. Dietro, il video della Hero tinto di rosso. */
+.final { padding: 0 8px; }
+.fn-panel { position: relative; isolation: isolate; overflow: hidden; max-width: 1424px; margin: 0 auto; border-radius: 20px; background: var(--red-ui); color: var(--cream); text-align: center; }
+.fn-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; opacity: .38; }
+.fn-panel::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 50%, rgba(13,13,13,.18)); }
+.fn-body { display: flex; flex-direction: column; align-items: center; padding: 64px 20px 48px; }
+.fn-title { max-width: 16ch; margin: 0; color: var(--cream); font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(46px, 12.8vw, 96px); line-height: 1.1; letter-spacing: -.005em; text-wrap: balance; } /* resta sotto la headline della Hero */
+.fn-proof { max-width: 40ch; margin: 18px 0 0; font-size: 18px; font-weight: 600; line-height: 1.45; }
+.fn-cta { width: 100%; margin-top: 30px; }
+.fn-btn { width: 100%; max-width: 460px; min-height: 64px; padding: 0 16px; white-space: normal; background: var(--cream); color: var(--ink); font-size: 17px; box-shadow: 0 18px 36px -18px rgba(13,13,13,.65); transition: background-color .2s, color .2s, transform .2s cubic-bezier(.23,1,.32,1); }
+.fn-btn:hover { background: var(--black); color: var(--cream); }
+.fn-btn:active { transform: scale(.97); }
+.fn-btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
+.fn-reassure { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 16px 0 0; font-size: 14px; font-weight: 600; line-height: 1.4; color: rgba(251,248,225,.92); }
+.fn-reassure span { display: inline-flex; align-items: center; gap: 6px; }
+.fn-reassure svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 769px) {
+  .final { padding: 0 24px; }
+  .fn-panel { border-radius: 28px; }
+  .fn-body { padding: 112px 48px 96px; }
+  .fn-proof { margin-top: 22px; font-size: 20px; }
+  .fn-cta { width: auto; margin-top: 38px; }
+  .fn-btn { width: auto; min-width: 380px; min-height: 68px; padding: 0 48px; font-size: 19px; }
+  .fn-reassure { margin-top: 18px; font-size: 15px; }
 }
 
 /* ---------- QUIZ ---------- */
