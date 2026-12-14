@@ -94,6 +94,44 @@ export const C = {
     },
     cta: 'Scopri i programmi', ctaHref: 'programmi.html',
   },
+  // COSA RICEVI / COME FUNZIONA (home, sotto i Programmi). Testi tra parentesi quadre = da definire.
+  // La lista usa "includes" (la stessa delle pagine dei programmi), così si cambia in un posto solo.
+  receive: {
+    title: '[Cosa ricevi]',
+    listLabel: 'Cosa ricevi',
+    preview: {
+      tag: 'Anteprima gratuita',
+      text: 'Guarda un allenamento vero',
+      length: '[0:00]',
+      title: '[Nome dell’allenamento]',
+      close: 'Chiudi l’anteprima',
+      // Video di ESEMPIO (quello della Hero): da sostituire con l’allenamento vero.
+      video: 'media/hero.mp4',
+      poster: 'media/hero-poster.jpg',
+    },
+    // Schermata d'esempio dentro il telefono
+    app: {
+      program: '[Nome programma]',
+      day: 'Settimana [3] · Giorno [2]',
+      today: '[Allenamento di oggi]',
+      items: [
+        { name: '[Esercizio 1]', sets: '[4 × 5]' },
+        { name: '[Esercizio 2]', sets: '[3 × 8]' },
+        { name: '[Esercizio 3]', sets: '[6 ripetute]' },
+        { name: '[Esercizio 4]', sets: '[3 × 30 s]' },
+      ],
+      progress: 'Settimana [3] di [8]',
+      progressPct: 37.5,
+    },
+    stepsTitle: 'Come funziona',
+    steps: [
+      { name: 'Scegli', text: '[Scegli il programma adatto a te, o fai il quiz per capirlo.]' },
+      { name: 'Ricevi', text: '[Subito dopo il pagamento ricevi l’accesso all’app e all’area riservata.]' },
+      { name: 'Inizi', text: '[Apri l’app e segui il primo allenamento, con il video di ogni esercizio.]' },
+    ],
+    cta: 'Scegli il tuo programma',
+    ctaHref: 'programmi.html',
+  },
   problem: {
     title: 'Ti alleni tanto. Ma in campo non cambia niente.',
     points: ['Copi schede da TikTok senza un ordine', 'Fai sempre gli stessi esercizi', 'Non sai quando spingere e quando recuperare'],

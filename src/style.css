@@ -301,6 +301,110 @@ body[data-page="home"] .site-head:not(.is-solid), body:not([data-page]) .site-he
 .prog.featured .btn-line:hover { background: var(--cream); color: var(--red); border-color: var(--cream); }
 .note { font-size: 14px; margin: 28px 0 0; }
 
+/* ---------- COSA RICEVI / COME FUNZIONA (home) ----------
+   Pannello nero come il Metodo. Gerarchia: titolo ≈ telefono con anteprima → lista → 3 step → CTA. */
+.receive { padding: 0 8px 80px; }
+.rc-panel { max-width: 1424px; margin: 0 auto; overflow: hidden; background: var(--black); color: var(--cream); border-radius: 20px; padding: 40px 20px 44px; } /* la carta dietro al telefono non esce dal pannello */
+.rc-top { display: grid; grid-template-areas: "title" "visual" "list"; gap: 28px; }
+.rc-title { grid-area: title; margin: 0; color: var(--red); font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(50px, 14.4vw, 112px); line-height: 1.1; letter-spacing: -.005em; text-wrap: balance; } /* resta sotto la headline della Hero */
+.rc-title .lw { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: .18em .04em .08em; margin: -.18em -.04em -.08em; }
+.rc-title .lt { display: inline-block; }
+/* telefono */
+.rc-visual { grid-area: visual; position: relative; display: grid; place-items: center; padding: 18px 0 10px; }
+.rc-back { position: absolute; left: 50%; top: 50%; width: min(250px, 64vw); aspect-ratio: 4 / 5; margin: calc(min(250px, 64vw) * -.625) 0 0 calc(min(250px, 64vw) * -.68); border-radius: 22px; transform: rotate(-8deg); box-shadow: 0 30px 60px -24px rgba(0,0,0,.7); }
+.phone { position: relative; width: min(272px, 72vw); aspect-ratio: 9 / 18.6; padding: 9px; border-radius: 46px; background: #1E1E1E; box-shadow: inset 0 0 0 1.5px #3A3A3A, 0 40px 80px -30px rgba(0,0,0,.85); transform: rotate(3deg); }
+.phone-screen { position: relative; height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 40px 12px 14px; border-radius: 38px; overflow: hidden; background: var(--cream); color: var(--ink); }
+.phone-island { position: absolute; top: 10px; left: 50%; width: 80px; height: 22px; margin-left: -40px; border-radius: 999px; background: var(--black); }
+.app-head { display: grid; gap: 2px; padding: 0 2px; }
+.app-head b { font: 400 22px/1 var(--display); text-transform: uppercase; color: var(--red-ui); }
+.app-head span { font-size: 11px; font-weight: 600; color: var(--ink-soft); }
+.rc-play { position: relative; flex: none; display: block; width: 100%; aspect-ratio: 16 / 11; padding: 0; border: 0; border-radius: 16px; overflow: hidden; cursor: pointer; background: #222; color: var(--cream); font: inherit; text-align: left; }
+.rc-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.23,1,.32,1); }
+.rc-play::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,13,13,.78), rgba(13,13,13,.1) 55%, rgba(13,13,13,.25)); }
+.rc-tag { display: inline-block; padding: 5px 9px; border-radius: 999px; background: var(--red-ui); color: var(--cream); font-size: 10px; font-weight: 700; line-height: 1.1; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.rc-play .rc-tag { position: absolute; top: 10px; left: 10px; z-index: 1; }
+.rc-btn { position: absolute; z-index: 1; left: 50%; top: 46%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); box-shadow: 0 10px 24px -8px rgba(0,0,0,.6); transition: transform .25s cubic-bezier(.23,1,.32,1); }
+.rc-btn svg { width: 22px; height: 22px; margin-left: 3px; fill: var(--red-ui); }
+.rc-btn::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--cream); animation: rc-ring 2.2s cubic-bezier(.23,1,.32,1) infinite; }
+@keyframes rc-ring { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+.rc-cap { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 10px; font-size: 12px; font-weight: 700; line-height: 1.25; }
+.rc-len { font-weight: 500; opacity: .8; }
+.rc-play:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .rc-play:hover img { transform: scale(1.06); } .rc-play:hover .rc-btn { transform: scale(1.1); } }
+.rc-play:active .rc-btn { transform: scale(.94); }
+.app-day { flex: 1; min-height: 0; overflow: hidden; }
+.app-lbl { margin: 2px 2px 7px; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.app-day ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.app-day li { display: flex; align-items: center; gap: 9px; padding: 6px 8px 6px 6px; border-radius: 12px; background: var(--cream-2); }
+.app-th.ph { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 8px; }
+.app-n { flex: 1; min-width: 0; font-size: 12px; font-weight: 600; line-height: 1.2; }
+.app-n small { display: block; font-size: 11px; font-weight: 500; color: var(--ink-soft); }
+.app-ck { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #CFC9A9; display: grid; place-items: center; }
+.app-ck svg { width: 12px; height: 12px; fill: none; stroke: var(--cream); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.app-day li.done .app-ck { background: var(--red-ui); border-color: var(--red-ui); }
+.app-prog { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.app-prog i { display: block; height: 6px; margin-top: 6px; border-radius: 3px; overflow: hidden; background: var(--paper-line); }
+.app-prog b { display: block; height: 100%; border-radius: 3px; background: var(--red); }
+/* lista */
+.rc-list { grid-area: list; list-style: none; margin: 0; padding: 0; }
+.rc-list li { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; border-top: 1px solid #2A2A2A; font-size: 19px; line-height: 1.35; }
+.rc-list li:last-child { border-bottom: 1px solid #2A2A2A; }
+.rc-ck { flex: none; width: 30px; height: 30px; margin-top: -2px; border-radius: 50%; display: grid; place-items: center; background: var(--red); }
+.rc-ck svg { width: 16px; height: 16px; fill: none; stroke: var(--cream); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* come funziona: 3 step */
+.rc-how { margin-top: 48px; }
+.rc-how-t { margin: 0 0 18px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(251,248,225,.6); }
+.rc-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
+.rc-step { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; padding: 20px; border: 1px solid #2E2E2E; border-radius: 18px; background: var(--black-2); }
+.rc-num { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--red); }
+.rc-sn { font: 400 clamp(34px, 9vw, 48px)/1 var(--display); text-transform: uppercase; }
+.rc-step p { grid-column: 1 / -1; margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: rgba(251,248,225,.72); }
+/* freccia tra uno step e il successivo: in basso su mobile, a destra su desktop */
+.rc-step:not(:last-child)::after { content: "\2193"; position: absolute; z-index: 1; left: 50%; bottom: -24px; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; display: grid; place-items: center; background: var(--red); color: var(--cream); font-size: 17px; font-weight: 700; box-shadow: 0 0 0 5px var(--black); }
+.rc-cta { margin-top: 36px; }
+.rc-cta .btn { width: 100%; min-height: 56px; font-size: 17px; }
+/* finestra dell'anteprima */
+.rc-dialog { width: min(960px, calc(100vw - 16px)); max-width: none; max-height: calc(100dvh - 16px); padding: 0; border: 0; background: transparent; color: var(--cream); overflow: visible; }
+.rc-dialog::backdrop { background: rgba(13,13,13,.84); }
+.rc-dbox { display: grid; gap: 14px; padding: 14px; border: 1px solid #2A2A2A; border-radius: 22px; background: var(--black); }
+.rc-dhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rc-dhead p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.rc-dhead .rc-tag { margin-right: 6px; vertical-align: 1px; }
+.rc-close { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3A3A3A; background: none; color: var(--cream); cursor: pointer; display: grid; place-items: center; }
+.rc-close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.rc-close:hover { background: #1E1E1E; }
+.rc-close:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+.rc-frame { aspect-ratio: 16 / 9; max-height: calc(100dvh - 190px); border-radius: 14px; overflow: hidden; background: #000; }
+.rc-frame video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.rc-frame .ph { height: 100%; border-radius: 0; font-size: 15px; }
+.rc-dbox .btn { justify-self: stretch; }
+html.has-dialog { overflow: hidden; }
+@media (min-width: 769px) {
+  .receive { padding: 0 24px 120px; }
+  .rc-panel { border-radius: 28px; padding: 64px 48px 56px; }
+  .rc-steps { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .rc-step { padding: 24px; }
+  .rc-step:not(:last-child)::after { content: "\2192"; left: auto; right: -31px; top: 50%; bottom: auto; margin: -17px 0 0; }
+  .rc-cta { display: flex; justify-content: center; margin-top: 44px; }
+  .rc-cta .btn { width: auto; padding: 0 40px; }
+  .rc-dbox { padding: 18px; }
+  .rc-dbox .btn { justify-self: start; }
+}
+@media (min-width: 961px) {
+  /* titolo e lista centrati in altezza rispetto al telefono */
+  .rc-top { grid-template-columns: 1.1fr 1fr; grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". visual" "title visual" "list visual" ". visual"; column-gap: 64px; row-gap: 0; align-items: start; }
+  .rc-list { margin-top: 36px; }
+  .rc-list li { font-size: 21px; padding: 18px 0; }
+  .rc-visual { padding: 10px 0; }
+  .phone { width: 300px; }
+  .rc-back { width: 340px; margin: -212px 0 0 -230px; }
+  .rc-how { margin-top: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-btn::before { animation: none; opacity: 0; }
+  .rc-play img, .rc-btn { transition: none; }
+}
+
 /* ---------- QUIZ ---------- */
 .quiz { padding: 0 0 120px; }
 .quiz-card { background: var(--red); color: var(--cream); border-radius: 24px; padding: clamp(28px, 5vw, 64px); display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; position: relative; overflow: hidden; }

@@ -154,6 +154,53 @@ export function setupHeroIntro() {
   fontsReady.then(() => requestAnimationFrame(play));
 }
 
+// COSA RICEVI: il riquadro dell'anteprima apre una finestra con il video (si chiude con ×, Esc o toccando fuori).
+// Entrata: titolo lettera per lettera dal basso, telefono che arriva ruotando, lista e step in sequenza.
+export function setupReceive() {
+  const sec = $('.receive');
+  if (!sec) return;
+  const dlg = $('.rc-dialog', sec);
+  const open = $('.rc-play', sec);
+  const video = dlg && $('video', dlg);
+  if (dlg && open && typeof dlg.showModal === 'function') {
+    open.addEventListener('click', () => {
+      dlg.showModal();
+      document.documentElement.classList.add('has-dialog');
+      if (video) {
+        if (!video.getAttribute('src')) video.src = video.dataset.src; // il video si scarica solo quando serve
+        video.play().catch(() => {});
+      }
+      if (!reduce) animate($('.rc-dbox', dlg), { opacity: [0, 1], scale: [0.96, 1] }, { duration: 0.25, ease: [0.23, 1, 0.32, 1] });
+    });
+    $('.rc-close', dlg).addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // tocco sullo sfondo scuro
+    dlg.addEventListener('close', () => {
+      if (video) video.pause();
+      document.documentElement.classList.remove('has-dialog');
+      open.focus();
+    });
+  }
+  if (reduce) return;
+
+  const EASE_OUT = [0.22, 1, 0.36, 1];
+  const lts = $$('.rc-title .lt', sec);
+  const phone = $('.phone', sec);
+  const items = $$('.rc-list li', sec);
+  const steps = $$('.rc-step', sec);
+  lts.forEach((l) => { l.style.opacity = '0'; l.style.transform = 'translateY(105%)'; });
+  [phone, ...items, ...steps].forEach((el) => { el.style.opacity = '0'; });
+  inView($('.rc-top', sec), () => {
+    animate(lts, { opacity: [0, 1], y: ['105%', '0%'] }, { duration: 0.5, delay: stagger(0.035, { startDelay: 0.05 }), ease: EASE_OUT });
+    animate(phone, { opacity: [0, 1], y: [90, 0], rotate: [12, 3] }, { delay: 0.15, type: 'spring', bounce: 0.3, visualDuration: 0.8 });
+    animate(items, { opacity: [0, 1], y: [22, 0] }, { delay: stagger(0.08, { startDelay: 0.35 }), ...SPRING });
+  }, { amount: 0.25 });
+  inView($('.rc-steps', sec), () => {
+    animate(steps, { opacity: [0, 1], y: [40, 0] }, { delay: stagger(0.12), ...SPRING });
+  }, { amount: 0.3 });
+  // la carta calda dietro al telefono ruota piano mentre scorri
+  gsap.fromTo($('.rc-back', sec), { rotation: -15, yPercent: 6 }, { rotation: -4, yPercent: -6, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
+}
+
 export function setupHomeHero() {
   const video = $('.hero-video');
   if (!video || reduce) return;

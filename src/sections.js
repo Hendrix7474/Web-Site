@@ -116,6 +116,62 @@ export function method() {
 </section>`;
 }
 
+// Sezione COSA RICEVI / COME FUNZIONA (home, sotto i Programmi). Pannello nero:
+// titolo + lista a sinistra, telefono con l'anteprima gratuita a destra → 3 step (Scegli → Ricevi → Inizi) → CTA.
+// Su mobile l'ordine è: titolo → telefono → lista → step → CTA (aree della griglia in style.css).
+const rcCheck = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>`;
+const rcPlay = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>`;
+export function receive() {
+  const r = C.receive; const a = r.app; const v = r.preview;
+  const frame = v.video
+    ? `<video controls playsinline preload="none" poster="${v.poster}" data-src="${v.video}"></video>`
+    : `<div class="ph dusk grain">[Video dell’allenamento di anteprima]</div>`;
+  return `
+<section class="receive" id="cosa-ricevi" aria-labelledby="rc-t">
+  <div class="rc-panel">
+    <div class="rc-top">
+      <h2 id="rc-t" class="rc-title paper">${letters(r.title)}</h2>
+      <div class="rc-visual">
+        <div class="ph sun grain rc-back" aria-hidden="true"></div>
+        <div class="phone">
+          <div class="phone-screen">
+            <span class="phone-island" aria-hidden="true"></span>
+            <div class="app-head" aria-hidden="true"><b>${esc(a.program)}</b><span>${esc(a.day)}</span></div>
+            <button type="button" class="rc-play" aria-haspopup="dialog" aria-controls="rc-dialog">
+              <img src="${v.poster}" alt="" loading="lazy" decoding="async">
+              <span class="rc-tag">${esc(v.tag)}</span>
+              <span class="rc-btn" aria-hidden="true">${rcPlay}</span>
+              <span class="rc-cap">${esc(v.text)} <span class="rc-len">${esc(v.length)}</span></span>
+            </button>
+            <div class="app-day" aria-hidden="true">
+              <p class="app-lbl">${esc(a.today)}</p>
+              <ul>${list(a.items, (it, i) => `<li${i === 0 ? ' class="done"' : ''}><span class="ph ${PH[i]} app-th"></span><span class="app-n">${esc(it.name)}<small>${esc(it.sets)}</small></span><span class="app-ck">${i === 0 ? rcCheck : ''}</span></li>`)}</ul>
+            </div>
+            <div class="app-prog" aria-hidden="true"><span>${esc(a.progress)}</span><i><b style="width:${a.progressPct}%"></b></i></div>
+          </div>
+        </div>
+      </div>
+      <ul class="rc-list" aria-label="${esc(r.listLabel)}">${list(C.includes, (x) => `<li><span class="rc-ck">${rcCheck}</span><span>${esc(x)}</span></li>`)}</ul>
+    </div>
+    <div class="rc-how">
+      <h3 class="rc-how-t">${esc(r.stepsTitle)}</h3>
+      <ol class="rc-steps">${list(r.steps, (s, i) => `<li class="rc-step"><span class="rc-num">${String(i + 1).padStart(2, '0')}</span><strong class="rc-sn">${esc(s.name)}</strong><p>${esc(s.text)}</p></li>`)}</ol>
+    </div>
+    <div class="rc-cta"><a href="${r.ctaHref}" class="btn btn-red">${esc(r.cta)} <span class="arr" aria-hidden="true">→</span></a></div>
+  </div>
+  <dialog class="rc-dialog" id="rc-dialog" aria-labelledby="rc-dt">
+    <div class="rc-dbox">
+      <div class="rc-dhead">
+        <p id="rc-dt"><span class="rc-tag">${esc(v.tag)}</span> ${esc(v.title)}</p>
+        <button type="button" class="rc-close" aria-label="${esc(v.close)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="rc-frame">${frame}</div>
+      <a href="${r.ctaHref}" class="btn btn-red">${esc(r.cta)} <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </dialog>
+</section>`;
+}
+
 // Sezione PROBLEMA (home, subito sotto la Hero): titolo → 3 situazioni → frase-ponte verso il Metodo
 const xIcon = `<svg class="pb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>`;
 export function problem() {
