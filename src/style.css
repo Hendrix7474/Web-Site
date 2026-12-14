@@ -123,38 +123,41 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 /* On the home page the header sits on the dark video, so its text starts light. */
 body[data-page="home"] .site-head:not(.is-solid), body:not([data-page]) .site-head:not(.is-solid) { color: var(--cream); }
 
-/* ---------- METODO (home, sotto Problema) ---------- */
-.method { background: var(--sage); color: var(--black); padding: 72px 0 80px; }
-.method .wrap { padding-left: max(20px, var(--gutter)); padding-right: max(20px, var(--gutter-r)); }
+/* ---------- METODO (home, sotto Problema) ----------
+   Pannello nero arrotondato sul fondo crema, come nel riferimento: crema per i testi, rosso per gli accenti. */
+.method { margin: 0 8px 8px; border-radius: 20px; background: var(--black); color: var(--cream); padding: 72px 0 80px; }
+.method .wrap { padding-left: 12px; padding-right: 12px; } /* 8px di margine + 12px = 20px dal bordo dello schermo */
 .method-in { max-width: 1000px; }
 .sec-title, .problem-title { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 11.4vw, 84px); line-height: 1.04; letter-spacing: -.005em; text-wrap: balance; }
-.method-intro { margin: 16px 0 0; max-width: 600px; font-size: clamp(20px, 5.4vw, 24px); line-height: 1.35; color: rgba(13,13,13,.72); text-wrap: pretty; }
+.method-intro { margin: 16px 0 0; max-width: 600px; font-size: clamp(20px, 5.4vw, 24px); line-height: 1.35; color: rgba(251,248,225,.72); text-wrap: pretty; }
 .m-grid { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 12px; }
-.m-card { display: flex; gap: 16px; align-items: flex-start; padding: 18px 18px 18px 16px; background: rgba(251,248,225,.55); border: 1px solid rgba(13,13,13,.1); border-radius: 16px; }
+.m-card { display: flex; gap: 16px; align-items: flex-start; padding: 18px 18px 18px 16px; background: var(--black-2); border: 1px solid rgba(251,248,225,.08); border-radius: 16px; }
 .m-ico { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--red); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .m-card h3 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -.005em; }
-.m-card p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: rgba(13,13,13,.72); }
+.m-card p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: rgba(251,248,225,.66); }
 /* Timeline (opzionale): più leggera delle card */
 .m-time { margin-top: 48px; }
-.m-time-label { margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(13,13,13,.62); }
+.m-time-label { margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(251,248,225,.55); }
 .m-time-label span { display: block; } .m-time-label .m-sep { display: none; } /* mobile: la durata va a capo da sola */
 .m-steps { position: relative; padding-left: 28px; }
 .m-ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
-.m-line { position: absolute; left: 7px; top: 8px; bottom: 0; width: 1px; background: rgba(13,13,13,.35); transform-origin: top; }
+.m-line { position: absolute; left: 7px; top: 8px; bottom: 0; width: 1px; background: rgba(251,248,225,.28); transform-origin: top; }
 .m-step { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; font-size: 14px; line-height: 1.35; }
 .m-step strong { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.m-wk { font-size: 13px; color: rgba(13,13,13,.62); }
-.m-tx { grid-column: 1 / -1; color: rgba(13,13,13,.8); }
+.m-wk { font-size: 13px; color: rgba(251,248,225,.55); }
+.m-tx { grid-column: 1 / -1; color: rgba(251,248,225,.8); }
 /* i punti crescono e si scaldano da sinistra a destra */
-.m-dot { position: absolute; left: calc(-25px - var(--i) * 1px); top: calc(5px - var(--i) * 1px); width: calc(9px + var(--i) * 2px); height: calc(9px + var(--i) * 2px); border-radius: 50%; background: var(--red); opacity: calc(.45 + var(--i) * .18); box-shadow: 0 0 0 3px var(--sage); z-index: 1; }
-.m-step:last-child::after { content: ''; position: absolute; left: -28px; top: 14px; bottom: -2px; width: 16px; background: var(--sage); }
+.m-dot { position: absolute; left: calc(-25px - var(--i) * 1px); top: calc(5px - var(--i) * 1px); width: calc(9px + var(--i) * 2px); height: calc(9px + var(--i) * 2px); border-radius: 50%; background: var(--red); opacity: calc(.5 + var(--i) * .1667); box-shadow: 0 0 0 3px var(--black); z-index: 1; }
+.m-step:last-child .m-dot { box-shadow: 0 0 0 3px var(--black), 0 0 0 7px rgba(224,56,30,.22); }
+.m-step:last-child::after { content: ''; position: absolute; left: -28px; top: 14px; bottom: -2px; width: 16px; background: var(--black); }
 .m-cta { margin-top: 48px; }
-.btn-outline { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 1.5px solid var(--black); border-radius: 999px; color: var(--black); background: transparent; font-size: 16px; font-weight: 600; letter-spacing: .02em; text-decoration: none; transition: background-color .2s ease, color .2s ease, transform .16s cubic-bezier(.23,1,.32,1); }
+.btn-outline { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 1.5px solid rgba(251,248,225,.7); border-radius: 999px; color: var(--cream); background: transparent; font-size: 16px; font-weight: 600; letter-spacing: .02em; text-decoration: none; transition: background-color .2s ease, color .2s ease, transform .16s cubic-bezier(.23,1,.32,1); }
 .btn-outline:active { transform: scale(.97); }
-@media (hover: hover) and (pointer: fine) { .btn-outline:hover { background: var(--black); color: var(--sage); } }
-.btn-outline:focus-visible { outline: 3px solid var(--black); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .btn-outline:hover { background: var(--cream); color: var(--black); border-color: var(--cream); } }
+.btn-outline:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 @media (min-width: 769px) {
-  .method { padding: 120px 0; }
+  .method { margin: 0 24px 24px; border-radius: 28px; padding: 120px 0; }
+  .method .wrap { padding-left: 32px; padding-right: 32px; }
   .method-in { margin: 0 auto; }
   .method-title { font-size: 64px; text-align: center; }
   .method-intro { margin: 16px auto 0; text-align: center; font-size: 26px; }
