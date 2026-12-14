@@ -100,9 +100,10 @@ export const C = {
     bridge: ['Il problema non è quanto ti alleni.', 'È come è organizzato.'],
   },
   hero: {
-    label: 'Basketball performance',
-    title: 'Diventa più forte ed esplosivo.',
-    text: 'Programmi online di preparazione atletica per giocatori di basket.',
+    // Testi da definire (tra parentesi quadre). Il bottone usa il testo già deciso.
+    label: '[Basketball performance]',
+    title: '[Diventa più forte ed esplosivo]',
+    text: '[Programmi online di preparazione atletica per giocatori di basket]',
     cta: 'Scopri i programmi',
     ctaHref: 'programmi.html',
     // Video di sfondo: versione leggera per schermi fino a 768px, poster mostrato subito e con "riduci movimento".

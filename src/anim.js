@@ -14,9 +14,8 @@ const ROT = [-7, 5, -4, 8];
   Phones get the lighter file. The video pauses while the hero is off screen.
 */
 /*
-  Hero entrance: label → headline → subheadline → CTA rise from below, one after another.
-  Each step lasts 0.4s with an ease-out cubic curve; steps start 0.14s apart.
-  It waits for the web fonts (max 0.8s) so it plays on the final text, not on a fallback font.
+  Hero entrance: label → headline → subheadline, letter by letter from below, in reading order.
+  The CTA button fades up as a whole at the end. Waits for the web fonts (max 0.8s).
 */
 // METODO (stile pannello nero): un principio alla volta è attivo — rosso nell'elenco, sua carta in cima al mazzo,
 // sua riga sotto le carte. Si cambia toccando/passando sui titoli e scorrendo la pagina.
@@ -130,34 +129,25 @@ export function setupHeroIntro() {
   const copy = $('.hero-copy');
   if (!copy || reduce) return;
   copy.classList.add('is-pending');
-  const EASE_OUT = [0.33, 1, 0.68, 1];
-  const DUR = 0.38; // durata di ogni lettera
-  // Ogni lettera sale da sotto la propria riga (maschera). Le partenze sono mescolate dentro
-  // una finestra breve, così il movimento si legge dal basso verso l'alto e non da sinistra a destra.
-  // ordine dei gruppi: label → headline → subheadline → CTA
-  const groups = [
-    { el: $('.hero-label', copy), window: 0.22 },
-    { el: $('.hero-title', copy), window: 0.32 },
-    { el: $('.hero-text', copy), window: 0.3 },
-    { el: $('.hero-cta', copy), window: 0.18 },
+  const EASE_OUT = [0.22, 1, 0.36, 1];
+  const DUR = 0.5; // durata di ogni lettera
+  // Ogni lettera sale da sotto la propria riga (maschera), in ordine dalla prima all'ultima.
+  // Testi in sequenza: label → titolo → sottotitolo. Il bottone entra intero, alla fine.
+  const texts = [
+    { el: $('.hero-label', copy), step: 0.014 },
+    { el: $('.hero-title', copy), step: 0.03 },
+    { el: $('.hero-text', copy), step: 0.009 },
   ];
-  // ordine pseudo-casuale ma sempre uguale (niente sorprese tra un caricamento e l'altro)
-  const order = (n) => Array.from({ length: n }, (_, i) => ((i * 7919) % 97) / 97);
+  const cta = $('.hero-cta', copy);
   const play = () => {
     let t = 0.1;
-    groups.forEach(({ el, window: w }) => {
+    texts.forEach(({ el, step }) => {
       if (!el) return;
-      const lts = Array.from(el.querySelectorAll('.lt'));
-      if (el.classList.contains('hero-cta')) {
-        animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: DUR, delay: t, ease: EASE_OUT });
-        t += 0.12;
-      }
-      const o = order(lts.length);
-      lts.forEach((lt, i) => {
-        animate(lt, { opacity: [0, 1], y: ['105%', '0%'] }, { duration: DUR, delay: t + o[i] * w, ease: EASE_OUT });
-      });
-      t += w + 0.14; // il gruppo successivo parte quando questo è quasi tutto su
+      const lts = $$('.lt', el);
+      animate(lts, { opacity: [0, 1], y: ['105%', '0%'] }, { duration: DUR, delay: stagger(step, { startDelay: t }), ease: EASE_OUT });
+      t += lts.length * step + 0.06; // il testo successivo parte dopo l'ultima lettera di questo
     });
+    if (cta) animate(cta, { opacity: [0, 1], y: [18, 0] }, { duration: 0.5, delay: t - 0.2, ease: EASE_OUT });
     copy.classList.remove('is-pending');
   };
   const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]) : Promise.resolve();

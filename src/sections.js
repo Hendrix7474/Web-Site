@@ -45,9 +45,9 @@ export function homeHero() {
   <div class="wrap hero-body">
     <div class="hero-copy">
       <p class="hero-label">${letters(h.label)}</p>
-      <h1 id="hero-t" class="hero-title">${letters(h.title)}</h1>
+      <h1 id="hero-t" class="hero-title paper">${letters(h.title)}</h1>
       <p class="hero-text">${letters(h.text)}</p>
-      <a href="${h.ctaHref}" class="hero-cta">${letters(h.cta)}</a>
+      <a href="${h.ctaHref}" class="hero-cta">${esc(h.cta)}</a>
     </div>
   </div>
 </section>`;
