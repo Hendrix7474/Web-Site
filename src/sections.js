@@ -70,14 +70,15 @@ export function pageHero(key, photo = '[Foto]') {
 </section>`;
 }
 
-// Sezione METODO (home, sotto Problema): titolo → intro → 4 principi → timeline (opzionale) → CTA outline
+// Sezione METODO (home, sotto Problema), nello stile del pannello nero "Dalla base / Al campo":
+// titolo diviso dalla barra → intro → nastro che scorre → carte inclinate + elenco grande dei principi → timeline (opzionale) → CTA outline
 const ICONS = {
   phases: '<path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M3 20h18"/>',
   ball: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/><path d="M5.6 5.6c3.2 3.2 3.2 9.6 0 12.8M18.4 5.6c-3.2 3.2-3.2 9.6 0 12.8"/>',
   calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/>',
   chart: '<path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-7"/><path d="M15 7h5v5"/>',
 };
-const mIcon = (k) => `<svg class="m-ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+const mIcon = (k, cls = 'm-ico') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
 
 export function methodTimeline(t) {
   if (!t) return '';
@@ -93,14 +94,22 @@ export function methodTimeline(t) {
 
 export function method() {
   const m = C.method;
+  const P = m.principles;
+  const tape = list([0, 1], () => list(P, (p) => `<span>${esc(p.title)}</span>`));
   return `
 <section class="method" id="metodo" aria-labelledby="method-t">
-  <div class="wrap method-in">
-    <h2 id="method-t" class="sec-title method-title">${esc(m.title)}</h2>
+  <div class="m-panel">
+    <h2 id="method-t" class="m-head"><span class="m-ha">${esc(m.titleParts[0])}</span> <span class="m-sl" aria-hidden="true">/</span> <span class="m-hb">${esc(m.titleParts[1])}</span></h2>
     <p class="method-intro">${esc(m.intro)}</p>
-    <ul class="m-grid">
-      ${list(m.principles, (p) => `<li class="m-card">${mIcon(p.icon)}<div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div></li>`)}
-    </ul>
+    <div class="m-marquee" aria-hidden="true"><div class="m-track">${tape}</div></div>
+    <div class="m-body">
+      <div class="m-visual">
+        <div class="m-cards" aria-hidden="true">${list(P, (p, i) => `<div class="ph ${PH[i]} grain">${mIcon(p.icon, 'm-bigico')}</div>`)}</div>
+        <p class="m-desc" aria-live="polite"><b>${esc(P[0].title)}</b>${esc(P[0].text)}</p>
+        <span class="m-count" aria-hidden="true">01 / ${String(P.length).padStart(2, '0')}</span>
+      </div>
+      <ul class="m-list">${list(P, (p, i) => `<li><button type="button" data-i="${i}" aria-pressed="${i === 0}">${esc(p.title)}</button><p class="m-li-tx">${esc(p.text)}</p></li>`)}</ul>
+    </div>
     ${methodTimeline(m.timeline)}
     <div class="m-cta"><a href="${m.ctaHref}" class="btn-outline">${esc(m.cta)}</a></div>
   </div>

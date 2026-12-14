@@ -18,25 +18,77 @@ const ROT = [-7, 5, -4, 8];
   Each step lasts 0.4s with an ease-out cubic curve; steps start 0.14s apart.
   It waits for the web fonts (max 0.8s) so it plays on the final text, not on a fallback font.
 */
-// METODO: le card compaiono una dopo l'altra quando entrano nello schermo (80ms tra quelle che entrano insieme);
-// la linea della timeline si disegna da sinistra a destra (dall'alto in basso su mobile), poi i punti.
+// METODO (stile pannello nero): un principio alla volta è attivo — rosso nell'elenco, sua carta in cima al mazzo,
+// sua riga sotto le carte. Si cambia toccando/passando sui titoli e scorrendo la pagina.
+// Su schermi larghi il blocco resta fermo al centro mentre scorrono i 4 principi (come la vecchia sezione).
 export function setupMethod() {
   const sec = $('.method');
-  if (!sec || reduce) return;
+  if (!sec) return;
+  const P = C.method.principles;
+  const body = $('.m-body', sec);
+  const cards = $$('.m-cards .ph', sec);
+  const btns = $$('.m-list button', sec);
+  const desc = $('.m-desc', sec);
+  const count = $('.m-count', sec);
+  const n = cards.length;
+  const pad = (k) => String(k).padStart(2, '0');
   const E = { duration: 0.4, ease: [0.33, 1, 0.68, 1] };
-  const cards = Array.from(sec.querySelectorAll('.m-card'));
-  cards.forEach((c) => { c.style.opacity = '0'; });
-  let batch = 0; let resetQueued = false;
-  cards.forEach((c) => inView(c, () => {
-    animate(c, { opacity: [0, 1], y: [20, 0] }, { ...E, delay: batch * 0.08 });
-    batch += 1;
-    if (!resetQueued) { resetQueued = true; requestAnimationFrame(() => { batch = 0; resetQueued = false; }); }
-  }, { amount: 0.4 }));
+  let active = -1;
 
+  const show = (i, instant = false) => {
+    if (i === active) return;
+    const prev = active;
+    active = i;
+    btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    count.textContent = `${pad(i + 1)} / ${pad(n)}`;
+    const opts = instant || reduce ? { duration: 0 } : SPRING;
+    cards.forEach((c, j) => {
+      const d = (j - i + n) % n;
+      c.style.zIndex = String(n - d);
+      animate(c, { rotate: d === 0 ? ROT[j] / 2 : ROT[j] + d * 3, x: d * 18, y: d * -14, scale: 1 - d * 0.06, opacity: d > 2 ? 0 : 1 - d * 0.25 }, opts);
+    });
+    if (!instant && !reduce && prev !== -1) {
+      animate(cards[i], { y: [-60, 0] }, { type: 'spring', bounce: 0.45, visualDuration: 0.5 });
+      animate(btns[i], { x: [-14, 0] }, SNAPPY);
+    }
+    desc.innerHTML = `<b>${esc(P[i].title)}</b>${esc(P[i].text)}`;
+    if (!instant && !reduce) animate(desc, { opacity: [0, 1], y: [10, 0] }, { duration: 0.35, ease: EASE });
+  };
+  show(0, true);
+  btns.forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.i))));
+  if (finePointer) btns.forEach((b) => hover(b, () => { show(Number(b.dataset.i)); }));
+
+  if (reduce) return; // movimento ridotto: tutto fermo, si cambia solo toccando i titoli
+
+  // entrata: i titoli dei principi uno dopo l'altro (80ms), poi il mazzo di carte
+  const items = btns.map((b) => b.parentElement);
+  const vis = $('.m-visual', sec);
+  [...items, vis].forEach((el) => { el.style.opacity = '0'; });
+  inView(body, () => {
+    animate(items, { opacity: [0, 1], y: [24, 0] }, { ...E, delay: stagger(0.08) });
+    animate(vis, { opacity: [0, 1], y: [32, 0] }, { ...E, duration: 0.5, delay: 0.12 });
+  }, { amount: 0.25 });
+
+  // nastro che scorre (solo quando è sullo schermo)
+  const loop = animate($('.m-track', sec), { x: ['0%', '-50%'] }, { duration: 28, ease: 'linear', repeat: Infinity });
+  inView($('.m-marquee', sec), () => { loop.play(); return () => loop.pause(); });
+
+  // scorrendo si passa da un principio al successivo
+  const pick = (st) => show(Math.min(n - 1, Math.floor(st.progress * n)));
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 961px)', () => {
+    ScrollTrigger.create({ trigger: body, start: 'center center', end: `+=${n * 55}%`, pin: body, onUpdate: pick });
+  });
+  // mobile: è attivo il principio che passa a metà schermo (il suo titolo diventa rosso e la sua carta va in cima)
+  mm.add('(max-width: 960px)', () => {
+    items.forEach((li, i) => ScrollTrigger.create({ trigger: li, start: 'top 55%', end: 'bottom 55%', onToggle: (st) => { if (st.isActive) show(i); } }));
+  });
+
+  // timeline: la linea si disegna da sinistra a destra (dall'alto in basso su mobile), poi le fasi
   const tl = $('.m-steps', sec);
   if (tl) {
     const line = $('.m-line', tl);
-    const steps = Array.from(tl.querySelectorAll('.m-step'));
+    const steps = $$('.m-step', tl);
     const vertical = () => window.matchMedia('(max-width: 768px)').matches;
     line.style.transform = vertical() ? 'scaleY(0)' : 'scaleX(0)';
     steps.forEach((s) => { s.style.opacity = '0'; });

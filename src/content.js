@@ -70,6 +70,7 @@ export const C = {
   // Home hero (testi provvisori)
   method: {
     title: 'Ogni settimana sai esattamente cosa fare.',
+    titleParts: ['Ogni settimana', 'sai esattamente cosa fare.'], // stesso titolo, diviso ai lati della barra
     intro: 'Non esercizi a caso: ogni programma è costruito per portarti da dove sei a dove vuoi arrivare.',
     principles: [
       { icon: 'phases', title: 'Organizzato a fasi', text: 'Ogni fase ha uno scopo e prepara la successiva.' },

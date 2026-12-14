@@ -124,19 +124,35 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 body[data-page="home"] .site-head:not(.is-solid), body:not([data-page]) .site-head:not(.is-solid) { color: var(--cream); }
 
 /* ---------- METODO (home, sotto Problema) ----------
-   Pannello nero arrotondato sul fondo crema, come nel riferimento: crema per i testi, rosso per gli accenti. */
-.method { margin: 0 8px 8px; border-radius: 20px; background: var(--black); color: var(--cream); padding: 72px 0 80px; }
-.method .wrap { padding-left: 12px; padding-right: 12px; } /* 8px di margine + 12px = 20px dal bordo dello schermo */
-.method-in { max-width: 1000px; }
+   Pannello nero arrotondato sul fondo crema, nello stile "Dalla base / Al campo": testi crema, accenti rossi,
+   carte calde inclinate, elenco grande dei principi con quello attivo in rosso. */
 .sec-title, .problem-title { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 11.4vw, 84px); line-height: 1.04; letter-spacing: -.005em; text-wrap: balance; }
-.method-intro { margin: 16px 0 0; max-width: 600px; font-size: clamp(20px, 5.4vw, 24px); line-height: 1.35; color: rgba(251,248,225,.72); text-wrap: pretty; }
-.m-grid { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 12px; }
-.m-card { display: flex; gap: 16px; align-items: flex-start; padding: 18px 18px 18px 16px; background: var(--black-2); border: 1px solid rgba(251,248,225,.08); border-radius: 16px; }
-.m-ico { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--red); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.m-card h3 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -.005em; }
-.m-card p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: rgba(251,248,225,.66); }
-/* Timeline (opzionale): più leggera delle card */
-.m-time { margin-top: 48px; }
+.method { --mp: 12px; padding: 0 8px 8px; } /* 8px + 12px = 20px dal bordo dello schermo */
+.m-panel { position: relative; background: var(--black); color: var(--cream); border-radius: 20px; padding: 36px 0 44px; }
+.m-head { margin: 0; padding: 0 var(--mp); font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 11.4vw, 84px); line-height: 1.04; letter-spacing: -.005em; }
+.m-head .m-ha, .m-head .m-hb { display: block; }
+.m-head .m-sl { display: none; }
+.method-intro { margin: 16px 0 0; padding: 0 var(--mp); max-width: calc(600px + 2 * var(--mp)); font-size: clamp(19px, 5vw, 24px); line-height: 1.35; color: rgba(251,248,225,.72); text-wrap: pretty; }
+.m-marquee { margin-top: 28px; overflow: hidden; white-space: nowrap; color: #8D8D8D; font-size: 15px; padding: 10px 0; border-block: 1px solid #262626; }
+.m-track { display: inline-flex; gap: 40px; padding-right: 40px; will-change: transform; }
+.m-track span::after { content: "\2736"; margin-left: 40px; color: var(--red); }
+.m-body { display: grid; gap: 28px; padding: 28px var(--mp) 0; background: var(--black); }
+.m-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.m-li-tx { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: rgba(251,248,225,.66); } /* mobile: la riga di ogni principio resta sempre leggibile */
+.m-list button { display: block; width: 100%; background: none; border: 0; padding: 2px 0; margin: 0; cursor: pointer; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(30px, 8.6vw, 56px); line-height: 1.02; color: #6A6A6A; text-align: left; transition: color .3s ease; }
+.m-list button[aria-pressed="true"] { color: var(--red); }
+.m-list button:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .m-list button:hover { color: #9A9A9A; } .m-list button[aria-pressed="true"]:hover { color: var(--red); } }
+.m-visual { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.m-visual .m-desc { display: none; } /* su mobile il testo sta sotto ogni titolo */
+.m-cards { position: relative; width: min(260px, 70%); aspect-ratio: 4 / 3; margin: 18px auto 0; }
+.m-cards .ph { position: absolute; inset: 0; padding: 0; align-items: center; justify-content: center; transform-origin: 50% 80%; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); border: 6px solid #2A2A2A; }
+.m-bigico { width: 34%; height: auto; fill: none; stroke: var(--cream); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 10px rgba(13,13,13,.25)); }
+.m-desc { margin: 0; max-width: 44ch; min-height: 5.2em; font-size: 16px; line-height: 1.5; color: rgba(251,248,225,.68); }
+.m-desc b { display: block; margin-bottom: 6px; color: var(--cream); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.m-count { font-size: 12px; letter-spacing: .14em; color: #8A8A8A; border: 1px solid #333; border-radius: 999px; padding: 6px 12px; }
+/* Timeline (opzionale): più leggera del blocco sopra */
+.m-time { margin-top: 44px; padding: 0 var(--mp); }
 .m-time-label { margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(251,248,225,.55); }
 .m-time-label span { display: block; } .m-time-label .m-sep { display: none; } /* mobile: la durata va a capo da sola */
 .m-steps { position: relative; padding-left: 28px; }
@@ -146,27 +162,22 @@ body[data-page="home"] .site-head:not(.is-solid), body:not([data-page]) .site-he
 .m-step strong { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .m-wk { font-size: 13px; color: rgba(251,248,225,.55); }
 .m-tx { grid-column: 1 / -1; color: rgba(251,248,225,.8); }
-/* i punti crescono e si scaldano da sinistra a destra */
+/* i punti crescono e si accendono da sinistra a destra */
 .m-dot { position: absolute; left: calc(-25px - var(--i) * 1px); top: calc(5px - var(--i) * 1px); width: calc(9px + var(--i) * 2px); height: calc(9px + var(--i) * 2px); border-radius: 50%; background: var(--red); opacity: calc(.5 + var(--i) * .1667); box-shadow: 0 0 0 3px var(--black); z-index: 1; }
 .m-step:last-child .m-dot { box-shadow: 0 0 0 3px var(--black), 0 0 0 7px rgba(224,56,30,.22); }
 .m-step:last-child::after { content: ''; position: absolute; left: -28px; top: 14px; bottom: -2px; width: 16px; background: var(--black); }
-.m-cta { margin-top: 48px; }
+.m-cta { margin-top: 44px; padding: 0 var(--mp); }
 .btn-outline { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 1.5px solid rgba(251,248,225,.7); border-radius: 999px; color: var(--cream); background: transparent; font-size: 16px; font-weight: 600; letter-spacing: .02em; text-decoration: none; transition: background-color .2s ease, color .2s ease, transform .16s cubic-bezier(.23,1,.32,1); }
 .btn-outline:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) { .btn-outline:hover { background: var(--cream); color: var(--black); border-color: var(--cream); } }
 .btn-outline:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 @media (min-width: 769px) {
-  .method { margin: 0 24px 24px; border-radius: 28px; padding: 120px 0; }
-  .method .wrap { padding-left: 32px; padding-right: 32px; }
-  .method-in { margin: 0 auto; }
-  .method-title { font-size: 64px; text-align: center; }
-  .method-intro { margin: 16px auto 0; text-align: center; font-size: 26px; }
-  .m-grid { margin-top: 56px; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 20px; }
-  .m-card { flex-direction: column; gap: 18px; padding: 28px; height: 100%; }
-  .m-ico { width: 32px; height: 32px; }
-  .m-card h3 { font-size: 22px; }
-  .m-card p { font-size: 16px; }
-  .m-time { margin-top: 56px; }
+  .method { --mp: 40px; padding: 0 24px 24px; }
+  .m-panel { border-radius: 28px; padding: 40px 0 56px; }
+  .m-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; font-size: 64px; }
+  .m-head .m-hb { text-align: right; text-wrap: balance; }
+  .m-head .m-sl { display: block; color: #555; font-size: 56px; }
+  .method-intro { font-size: 24px; }
   .m-time-label { text-align: center; margin-bottom: 22px; }
   .m-time-label span, .m-time-label .m-sep { display: inline; }
   .m-steps { padding: 26px 0 0; }
@@ -177,6 +188,16 @@ body[data-page="home"] .site-head:not(.is-solid), body:not([data-page]) .site-he
   .m-step:last-child::after { left: 16px; right: -2px; top: -22px; bottom: auto; width: auto; height: 6px; }
   .m-cta { display: flex; justify-content: center; }
   .btn-outline { display: inline-flex; }
+}
+@media (min-width: 961px) {
+  .m-body { grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; min-height: 540px; padding: 40px var(--mp); }
+  .m-list { justify-items: end; gap: 4px; }
+  .m-li-tx { display: none; }
+  .m-visual .m-desc { display: block; }
+  .m-list button { text-align: right; }
+  .m-visual { align-items: center; gap: 36px; }
+  .m-cards { width: min(360px, 80%); margin: 0; }
+  .m-desc, .m-count { align-self: flex-start; }
 }
 
 /* ---------- PROBLEMA (home, sotto la Hero) ---------- */
