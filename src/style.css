@@ -808,18 +808,69 @@ body.menu-open { overflow: hidden; }
 .qpick { font-family: var(--font) !important; font-size: 15px !important; text-transform: none !important; margin: 0 !important; color: var(--ink-soft); }
 .manifesto .btn { margin-top: 28px; float: right; }
 
-/* ---------- footer ---------- */
-.site-foot { background: var(--black); color: #B9B6A2; padding: 64px 0 32px; margin-top: 40px; font-size: 15px; }
-.site-foot a { text-decoration: none; }
-.site-foot a:hover { color: var(--cream); }
-.foot-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 40px; }
-.foot-brand { display: grid; gap: 10px; align-content: start; }
-.foot-brand .logo { color: var(--cream); font-size: 44px; }
-.foot-brand p { margin: 0; }
-.foot-col { display: grid; gap: 10px; align-content: start; }
-.foot-h { color: var(--cream); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; margin-bottom: 6px; }
-.foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 22px; border-top: 1px solid #2B2B2B; font-size: 13px; }
-.foot-base nav { display: flex; flex-wrap: wrap; gap: 20px; }
+/* ---------- footer (tutte le pagine) ----------
+   Scuro e neutro, senza il rosso del brand: non compete con la CTA finale. Piccolo.
+   Gerarchia: logo → titoli dei gruppi → link → social → parte legale.
+   Desktop: logo e riga a sinistra, gruppi in colonne a destra; sotto una linea sottile, social e parte legale.
+   Telefono: tutto in colonna, gruppi di link a fisarmonica; i contatti restano aperti. */
+.site-foot { margin-top: 40px; padding: 40px 0 24px; background: var(--black); color: #A9A8A1; font-size: 15px; }
+.site-foot a { color: inherit; text-decoration: none; }
+.site-foot a:hover { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
+.site-foot a:focus-visible, .ft-toggle:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; border-radius: 4px; }
+.ft-brand { padding-bottom: 20px; }
+.ft-logo { display: inline-block; color: var(--cream); font-size: 40px; }
+.site-foot .ft-logo:hover { text-decoration: none; }
+.ft-brand p { max-width: 34ch; margin: 10px 0 0; line-height: 1.45; }
+.ft-h { margin: 0; color: var(--cream); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.ft-links { list-style: none; margin: 0; padding: 0; }
+.ft-links a { display: inline-block; padding: 7px 0; }
+.ft-note { margin: 4px 0 0; font-size: 14px; color: #8E8D86; }
+/* telefono: fisarmonica */
+.ft-h-txt { display: none; }
+.ft-group { border-top: 1px solid #262626; }
+.ft-toggle { width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ft-chev { width: 10px; height: 10px; margin-right: 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.ft-group.is-open .ft-chev { transform: translateY(2px) rotate(225deg); }
+.ft-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s cubic-bezier(.22,1,.36,1), visibility 0s linear .3s; }
+.ft-group.is-open .ft-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .35s cubic-bezier(.22,1,.36,1), visibility 0s; }
+.ft-panel > .ft-links { min-height: 0; overflow: hidden; }
+.ft-acc .ft-links { padding-bottom: 10px; }
+.ft-acc .ft-links a { padding: 10px 0; }
+.ft-contact { padding: 16px 0 4px; }
+.ft-contact .ft-h { margin-bottom: 6px; }
+/* sotto la linea: social e parte legale */
+.ft-base { display: grid; gap: 18px; margin-top: 20px; padding-top: 20px; border-top: 1px solid #262626; }
+.ft-social { list-style: none; display: flex; gap: 10px; margin: 0; padding: 0; }
+.ft-social a { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #333; border-radius: 50%; color: #D4D3CC; transition: background-color .2s, border-color .2s, color .2s; }
+.ft-social a:hover { background: #1E1E1E; border-color: #555; color: var(--cream); }
+.ft-social svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ft-social .dot { fill: currentColor; stroke: none; }
+.ft-legal { display: grid; gap: 8px; font-size: 13px; color: #8E8D86; }
+.ft-legal p { margin: 0; }
+.ft-legal nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.ft-legal nav a { padding: 6px 0; }
+/* dal tablet in su: gruppi sempre aperti, in colonne */
+@media (min-width: 641px) {
+  .site-foot { padding: 52px 0 26px; }
+  .ft-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+  .ft-brand { grid-column: 1 / -1; padding: 0; }
+  .ft-group, .ft-contact { border: 0; padding: 0; }
+  .ft-h-txt { display: inline; }
+  .ft-toggle { display: none; }
+  .ft-h { margin-bottom: 12px; }
+  .ft-panel, .ft-group.is-open .ft-panel { display: block; visibility: visible; transition: none; }
+  .ft-acc .ft-links { padding: 0; }
+  .ft-acc .ft-links a, .ft-links a { padding: 5px 0; }
+  .ft-base { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 40px; }
+  .ft-legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 24px; }
+}
+@media (min-width: 961px) {
+  .ft-top { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); }
+  .ft-brand { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-panel, .ft-group.is-open .ft-panel, .ft-chev, .ft-social a { transition: none; }
+}
 
 /* ---------- page-to-page transition (browsers that support it) ---------- */
 @view-transition { navigation: auto; }
@@ -839,7 +890,6 @@ body.menu-open { overflow: hidden; }
   .phero-grid, .phases-grid, .forwho-grid { grid-template-columns: 1fr; }
   .phero-photo { max-width: 300px; justify-self: start; }
   .incl-list, .cards-2 { grid-template-columns: 1fr; }
-  .foot-grid { grid-template-columns: 1fr 1fr; }
   .manifesto .btn { float: none; }
   .intro-grid, .p-body, .quiz-card, .pro-card, .faq-grid, .sec-head, .prog-head { grid-template-columns: 1fr; }
   .cards, .members, .qcards { grid-template-columns: 1fr; }

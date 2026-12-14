@@ -27,35 +27,57 @@ export function header(page) {
 </nav>`;
 }
 
+// FOOTER: logo e riga → gruppi di link (titoli, poi link) → contatti → linea sottile → social e parte legale.
+// Su telefono i gruppi di link sono a fisarmonica: il titolo diventa un bottone (Programmi ▾, OTS ▾); i contatti restano aperti.
+const SOCIAL = {
+  instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.2" cy="6.8" r="1.1"/>',
+  tiktok: '<path d="M14 3.5v11a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14 3.5c.5 2.6 2.3 4.3 5 4.6"/>'
+};
+const ext = (href) => (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '');
 export function footer() {
-  const groups = C.menu.filter((g) => g.items);
-  const singles = C.menu.filter((g) => !g.items);
+  const F = C.foot;
+  const mail = C.contactMail;
+  const groupLinks = (g) => [
+    ...(g.programs ? C.programs.map((p) => ({ label: p.name, href: `${p.slug}.html` })) : []),
+    ...g.links
+  ];
   return `
 <footer class="site-foot">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a href="index.html" class="logo">OTS</a>
-        <p>${esc(C.heroKicker)}</p>
-        <span>${esc(C.footContact)}</span>
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a href="index.html" class="logo ft-logo" aria-label="OTS, ${esc(C.home)}">OTS</a>
+        <p>${esc(F.tagline)}</p>
       </div>
-      ${list(groups, (g) => `
-      <div class="foot-col">
-        <a class="foot-h" href="${g.href}">${esc(g.label)}</a>
-        ${list(g.items, (it) => `<a href="${it.href}">${esc(it.label)}</a>`)}
+      ${list(F.groups, (g, i) => `
+      <div class="ft-group ft-acc">
+        <h2 class="ft-h"><span class="ft-h-txt">${esc(g.title)}</span><button type="button" class="ft-toggle" aria-expanded="false" aria-controls="ft-g${i}">${esc(g.title)}<span class="ft-chev" aria-hidden="true"></span></button></h2>
+        <div class="ft-panel" id="ft-g${i}"><ul class="ft-links">${list(groupLinks(g), (l) => `<li><a href="${l.href}">${esc(l.label)}</a></li>`)}</ul></div>
       </div>`)}
-      <div class="foot-col">
-        <span class="foot-h">OTS</span>
-        ${list(singles, (g) => `<a href="${g.href}">${esc(g.label)}</a>`)}
-        <a href="${C.loginHref}">${esc(C.navLogin)}</a>
+      <div class="ft-group ft-contact">
+        <h2 class="ft-h">${esc(F.contactTitle)}</h2>
+        <ul class="ft-links"><li><a href="${mail.includes('@') ? `mailto:${mail}` : '#'}">${esc(mail)}</a></li></ul>
+        <p class="ft-note">${esc(F.contactNote)}</p>
       </div>
     </div>
-    <div class="foot-base">
-      <nav aria-label="Legale">${list(C.footLinks, (l) => `<a href="#">${esc(l)}</a>`)}</nav>
-      <span>© ${new Date().getFullYear()} OTS. ${esc(C.rights)}</span>
+    <div class="ft-base">
+      <ul class="ft-social" aria-label="${esc(F.socialLabel)}">${list(F.social, (x) => `<li><a href="${x.href || '#'}"${ext(x.href)} aria-label="${esc(F.socialOn)} ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true">${SOCIAL[x.icon] || ''}</svg></a></li>`)}</ul>
+      <div class="ft-legal">
+        <p>© ${new Date().getFullYear()} OTS · ${esc(F.company)}</p>
+        <nav aria-label="${esc(F.legalLabel)}">${list(F.legal, (l) => `<a href="${l.href}">${esc(l.label)}</a>`)}</nav>
+      </div>
     </div>
   </div>
 </footer>`;
+}
+
+// Fisarmonica del footer (si vede solo su telefono; su schermi più larghi i gruppi sono sempre aperti).
+export function setupFooter() {
+  $$('.ft-toggle').forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(on));
+    b.closest('.ft-group').classList.toggle('is-open', on);
+  }));
 }
 
 /*

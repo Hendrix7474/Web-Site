@@ -1,5 +1,5 @@
 import { C } from './content.js';
-import { header, footer, setupHeader } from './shell.js';
+import { header, footer, setupHeader, setupFooter } from './shell.js';
 import * as S from './sections.js';
 import * as A from './anim.js';
 import './style.css';
@@ -27,6 +27,7 @@ document.querySelector('#app').innerHTML = `${S.paperFilter}
 </div>`;
 
 setupHeader();
+setupFooter();
 A.setupHeroIntro();
 A.setupProblem();
 A.setupMethod();

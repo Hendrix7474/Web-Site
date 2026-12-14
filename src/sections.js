@@ -593,7 +593,7 @@ export function programPage(p) {
 <section class="phero prog-hero">
   <div class="wrap phero-grid">
     <div class="phero-text">
-      <nav class="crumbs" aria-label="Percorso"><a href="index.html">${esc(C.home)}</a><span aria-hidden="true">/</span><a href="programmi.html">${esc(C.menu[0].label)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
+      <nav class="crumbs" aria-label="Percorso"><a href="index.html">${esc(C.home)}</a><span aria-hidden="true">/</span><a href="programmi.html">${esc(C.homeProgTitle)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
       <p class="slash">/ ${esc(p.goal)} · ${esc(p.level)}</p>
       <h1 class="display phero-title paper">${words(p.name)}</h1>
       <p class="lead soft reveal">${esc(p.desc)}</p>

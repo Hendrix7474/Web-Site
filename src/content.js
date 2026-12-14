@@ -1,24 +1,38 @@
 export const C = {
-  // Footer sitemap: each group has a heading link and its sub-links.
-  menu: [
-    { label: 'Programmi online', href: 'programmi.html', page: 'programmi', items: [
-      { label: '[Programma 1]', href: 'programma-1.html' },
-      { label: '[Programma 2]', href: 'programma-2.html' },
-      { label: '[Programma 3]', href: 'programma-3.html' },
-      { label: 'Tutti i programmi', href: 'programmi.html', all: true }
-    ] },
-    { label: 'Metodo', href: 'metodo.html', page: 'metodo', items: [
-      { label: 'Il metodo OTS', href: 'metodo.html' },
-      { label: 'Le quattro basi', href: 'metodo.html#basi' },
-      { label: 'Trova il tuo programma', href: 'programmi.html#quiz' }
-    ] },
-    { label: 'Chi siamo', href: 'chi-siamo.html', page: 'chi-siamo', items: [
-      { label: 'Il team', href: 'chi-siamo.html#team' },
-      { label: 'Cosa dicono di noi', href: 'chi-siamo.html#testimonianze' }
-    ] },
-    { label: 'In arrivo', href: 'pro.html', page: 'pro' },
-    { label: 'Domande', href: 'domande.html', page: 'domande' }
-  ],
+  // FOOTER (tutte le pagine). Gruppi di link: su telefono diventano a fisarmonica.
+  // Il gruppo Programmi elenca da solo i programmi (nomi presi da "programs") e poi i link qui sotto.
+  foot: {
+    tagline: '[Programmi online di preparazione atletica per giocatori di basket]', // una riga: cosa fa OTS
+    groups: [
+      { title: 'Programmi', programs: true, links: [
+        { label: 'Tutti i programmi', href: 'programmi.html' },
+        { label: 'Trova il tuo programma', href: 'programmi.html#quiz' }
+      ] },
+      { title: 'OTS', links: [
+        { label: 'Il metodo', href: 'metodo.html' },
+        { label: 'Chi siamo', href: 'chi-siamo.html' },
+        { label: 'In arrivo', href: 'pro.html' },
+        { label: 'Domande frequenti', href: 'domande.html' },
+        { label: 'Area riservata', href: '#area-riservata' }
+      ] }
+    ],
+    contactTitle: 'Contatti', // l'email è contactMail, la stessa della pagina Domande
+    contactNote: 'Ti rispondiamo entro un giorno lavorativo.',
+    // Link ai profili da inserire (es. 'https://www.instagram.com/...'); finché sono vuoti il link non porta da nessuna parte.
+    social: [
+      { name: 'Instagram', icon: 'instagram', href: '' },
+      { name: 'TikTok', icon: 'tiktok', href: '' }
+    ],
+    socialLabel: 'OTS sui social',
+    socialOn: 'OTS su',
+    company: '[Ragione sociale] · P.IVA [00000000000]',
+    legalLabel: 'Informazioni legali',
+    legal: [
+      { label: 'Privacy', href: '#' },
+      { label: 'Cookie', href: '#' },
+      { label: 'Termini e condizioni', href: '#' }
+    ]
+  },
   // Header links (centre). page: the body[data-page] values that mark the link as current.
   nav: [
     { label: 'Programmi', href: 'programmi.html', pages: ['programmi', 'programma'] },
@@ -342,7 +356,5 @@ export const C = {
 
   ctaTitle: 'Il prossimo passo lo fai oggi',
   ctaBtn: 'Scegli il programma',
-  rights: 'Tutti i diritti riservati.',
-  footLinks: ['Privacy', 'Termini e condizioni', 'Contatti'],
-  footContact: '[EMAIL]  [INSTAGRAM]'
+  rights: 'Tutti i diritti riservati.'
 };
