@@ -309,34 +309,53 @@ export function setupProof() {
 }
 
 /*
-  CHI SIAMO (home): titolo lettera per lettera, foto che sale, foto piccola che ruota in posizione,
-  poi credenziali, storia e bottone. Un eventuale video del team parte senza audio solo quando si vede.
+  CHI SIAMO (home): una foto per persona. Le frecce (e lo scorrimento col dito sulla foto) cambiano persona;
+  foto e testo cambiano insieme con una dissolvenza in CSS. I lettori di schermo sentono nome e credenziale nuovi.
+  Entrata: titolo lettera per lettera, foto che sale, poi frecce, persona, storia e bottone.
 */
 export function setupAbout() {
   const sec = $('.about');
   if (!sec) return;
-  const auto = !reduce && !(navigator.connection && navigator.connection.saveData);
-  if (auto) $$('video', sec).forEach((v) => inView(v, () => {
-    if (!v.getAttribute('src')) v.src = v.dataset.src;
-    v.play().catch(() => {});
-    return () => v.pause();
-  }, { amount: 0.4 }));
+  const photos = $$('.ab-photo', sec);
+  const people = $$('.ab-person', sec);
+  const count = $('.ab-count b', sec);
+  const live = $('.ab-live', sec);
+  const n = photos.length;
+  let cur = 0;
+  const show = (i) => {
+    i = (i + n) % n;
+    if (i === cur) return;
+    [photos[cur], people[cur]].forEach((el) => { el.classList.remove('is-on'); el.setAttribute('aria-hidden', 'true'); });
+    [photos[i], people[i]].forEach((el) => { el.classList.add('is-on'); el.removeAttribute('aria-hidden'); });
+    cur = i;
+    count.textContent = String(i + 1).padStart(2, '0');
+    const m = C.team[i];
+    live.textContent = `${m.name}, ${m.role}. ${m.cred}`;
+  };
+  $('.ab-prev', sec).addEventListener('click', () => show(cur - 1));
+  $('.ab-next', sec).addEventListener('click', () => show(cur + 1));
+  // scorrimento col dito sulla foto (in verticale la pagina scorre normalmente)
+  const box = $('.ab-photos', sec);
+  let x0 = null;
+  box.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+  box.addEventListener('pointerup', (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+  });
+  box.addEventListener('pointercancel', () => { x0 = null; });
   if (reduce) return;
 
   const EASE_OUT = [0.22, 1, 0.36, 1];
   const lts = $$('.ab-title .lt', sec);
-  const main = $('.ab-main', sec);
-  const inset = $('.ab-inset', sec);
-  const lis = $$('.ab-creds li', sec);
-  const rest = [$('.ab-story', sec), $('.ab-cta', sec)];
+  const rest = [$('.ab-nav', sec), $('.ab-people', sec), $('.ab-story', sec), $('.ab-cta', sec)];
   lts.forEach((l) => { l.style.opacity = '0'; l.style.transform = 'translateY(105%)'; });
-  [main, inset, ...lis, ...rest].filter(Boolean).forEach((el) => { el.style.opacity = '0'; });
+  [box, ...rest].forEach((el) => { el.style.opacity = '0'; });
   inView($('.ab-panel', sec), () => {
     animate(lts, { opacity: [0, 1], y: ['105%', '0%'] }, { duration: 0.5, delay: stagger(0.03, { startDelay: 0.05 }), ease: EASE_OUT });
-    animate(main, { opacity: [0, 1], y: [40, 0] }, { delay: 0.1, ...SPRING });
-    if (inset) animate(inset, { opacity: [0, 1], y: [60, 0], rotate: [16, 5] }, { delay: 0.35, type: 'spring', bounce: 0.35, visualDuration: 0.7 });
-    animate(lis, { opacity: [0, 1], x: [-20, 0] }, { delay: stagger(0.08, { startDelay: 0.4 }), ...SPRING });
-    animate(rest, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, delay: stagger(0.1, { startDelay: 0.7 }), ease: EASE_OUT });
+    animate(box, { opacity: [0, 1], y: [40, 0] }, { delay: 0.1, ...SPRING });
+    animate(rest, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, delay: stagger(0.1, { startDelay: 0.4 }), ease: EASE_OUT });
   }, { amount: 0.25 });
 }
 

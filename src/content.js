@@ -191,12 +191,10 @@ export const C = {
   about: {
     // Tono: diretto, da compagno di squadra più grande, non da curriculum.
     title: '[La nostra identità in una frase]',
-    // Foto o video veri del team, in campo o in palestra. Video: senza audio e in loop (video: 'media/team.mp4', poster: 'media/team.jpg')
-    photo: '', video: '', poster: '',
-    photoAlt: '[Descrizione della foto]',
-    photoLabel: '[Foto o video: noi in palestra con i ragazzi]',
-    // seconda foto più piccola, opzionale (per toglierla: inset: null)
-    inset: { photo: '', photoAlt: '[Descrizione della foto]', photoLabel: '[Foto: noi in campo]' },
+    // Foto di ogni persona (team[].photo), una alla volta con le frecce sotto: cambiando foto cambiano anche ruolo, nome e credenziale.
+    photoLabel: '[Foto: in campo o in palestra]',
+    prev: 'Persona precedente',
+    next: 'Persona successiva',
     credsLabel: 'Chi ti allena',
     story: '[Perché esiste OTS, in 1–2 righe e con parole dirette: cosa mancava quando avevamo la tua età e cosa abbiamo deciso di fare.]',
     cta: 'Chi siamo',
@@ -289,11 +287,11 @@ export const C = {
   teamTitle: 'Chi ti allena',
   teamText: 'Preparatori che lavorano ogni giorno con atleti giovani.',
   photo: '[Foto]',
-  // cred = credenziale in una riga, mostrata nella sezione Chi siamo della home
+  // cred = credenziale in una riga, photo = foto della persona: tutte e due mostrate nella sezione Chi siamo della home
   team: [
-    { name: '[Nome Cognome]', role: '[Ruolo e specializzazione]', cred: '[Una riga: titolo di studio, squadre seguite o anni di esperienza]' },
-    { name: '[Nome Cognome]', role: '[Ruolo e specializzazione]', cred: '[Una riga: titolo di studio, squadre seguite o anni di esperienza]' },
-    { name: '[Nome Cognome]', role: '[Ruolo e specializzazione]', cred: '[Una riga: titolo di studio, squadre seguite o anni di esperienza]' }
+    { name: '[Nome Cognome]', role: '[Ruolo e specializzazione]', cred: '[Una riga: titolo di studio, squadre seguite o anni di esperienza]', photo: '', photoAlt: '[Descrizione della foto]' },
+    { name: '[Nome Cognome]', role: '[Ruolo e specializzazione]', cred: '[Una riga: titolo di studio, squadre seguite o anni di esperienza]', photo: '', photoAlt: '[Descrizione della foto]' },
+    { name: '[Nome Cognome]', role: '[Ruolo e specializzazione]', cred: '[Una riga: titolo di studio, squadre seguite o anni di esperienza]', photo: '', photoAlt: '[Descrizione della foto]' }
   ],
 
   quotesTitle: 'Cosa dicono atleti e genitori',

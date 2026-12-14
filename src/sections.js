@@ -232,24 +232,36 @@ export function proof() {
 </section>`;
 }
 
-// CHI SIAMO (home, dopo Proof): titolo-identità ≈ foto → credenziali (una riga ciascuno) → storia → CTA.
-// Desktop: foto a sinistra, testo a destra. Mobile: in colonna (titolo → foto → credenziali → storia → CTA).
-const abPic = (m, cls, ph) => (m.video
-  ? `<video class="${cls}" muted loop playsinline preload="none" poster="${m.poster}" data-src="${m.video}" aria-label="${esc(m.photoAlt)}"></video>`
-  : m.photo
-    ? `<img class="${cls}" src="${m.photo}" alt="${esc(m.photoAlt)}" loading="lazy" decoding="async">`
-    : `<div class="${cls} ph ${ph} grain">${esc(m.photoLabel)}</div>`);
+// CHI SIAMO (home, dopo Proof): titolo-identità ≈ foto → persona (ruolo, nome, credenziale) → storia → CTA.
+// Una foto per persona, con le frecce sotto: cambiando foto cambia anche il testo della persona.
+// Desktop: foto a sinistra, testo a destra. Mobile: in colonna (titolo → foto e frecce → persona → storia → CTA).
+const arrowL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`;
+const arrowR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 export function homeAbout() {
   const a = C.about;
+  const T = C.team;
+  const pad = (k) => String(k).padStart(2, '0');
+  const off = (i) => (i ? ' aria-hidden="true"' : '');
   return `
 <section class="about" id="chi-siamo" aria-labelledby="ab-t">
   <div class="ab-panel">
     <h2 id="ab-t" class="ab-title paper">${letters(a.title)}</h2>
-    <div class="ab-visual">
-      ${abPic(a, 'ab-main', 'dusk')}
-      ${a.inset ? abPic(a.inset, 'ab-inset', 'sun') : ''}
+    <div class="ab-visual" role="group" aria-roledescription="carosello" aria-label="${esc(a.credsLabel)}">
+      <div class="ab-photos">
+        ${list(T, (m, i) => (m.photo
+          ? `<img class="ab-photo${i ? '' : ' is-on'}" src="${m.photo}" alt="${esc(m.photoAlt)}" loading="lazy" decoding="async"${off(i)}>`
+          : `<div class="ab-photo ph ${PH[i % PH.length]} grain${i ? '' : ' is-on'}"${off(i)}>${esc(a.photoLabel)}</div>`))}
+      </div>
+      <div class="ab-nav">
+        <button type="button" class="ab-arrow ab-prev" aria-label="${esc(a.prev)}" aria-controls="ab-people">${arrowL}</button>
+        <p class="ab-count" aria-hidden="true"><b>01</b> / ${pad(T.length)}</p>
+        <button type="button" class="ab-arrow ab-next" aria-label="${esc(a.next)}" aria-controls="ab-people">${arrowR}</button>
+      </div>
     </div>
-    <ul class="ab-creds" aria-label="${esc(a.credsLabel)}">${list(C.team, (m, i) => `<li><span class="ph ${PH[i]} ab-av" aria-hidden="true"></span><p><b>${esc(m.name)}</b><span>${esc(m.cred)}</span></p></li>`)}</ul>
+    <div class="ab-people" id="ab-people">
+      ${list(T, (m, i) => `<div class="ab-person${i ? '' : ' is-on'}"${off(i)}><p class="ab-role">${esc(m.role)}</p><p class="ab-name">${esc(m.name)}</p><p class="ab-cred">${esc(m.cred)}</p></div>`)}
+      <p class="sr-only ab-live" aria-live="polite"></p>
+    </div>
     <p class="ab-story">${esc(a.story)}</p>
     <div class="ab-cta"><a href="${a.ctaHref}" class="btn ab-btn">${esc(a.cta)} <span class="arr" aria-hidden="true">→</span></a></div>
   </div>
