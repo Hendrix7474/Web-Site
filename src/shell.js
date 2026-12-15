@@ -86,7 +86,9 @@ export function setupFooter() {
   - scrolling down past 100px hides it (translateY, 250ms ease in CSS);
   - scrolling up shows it at once with a solid dark background; back at the top it turns transparent again;
   - movements under 8px are ignored; it never hides while the mobile menu is open
-    or while keyboard focus is inside it.
+    or while keyboard focus is inside it;
+  - home: while the giant OTS docks into the logo (the first data-dock pixels, set by anim.js)
+    it stays visible and transparent, then behaves as above.
 */
 export function setupHeader() {
   const head = $('.site-head');
@@ -105,10 +107,11 @@ export function setupHeader() {
     const y = Math.max(0, window.scrollY);
     // Back at the very top: transparent again over the hero.
     if (y === 0 && !menuOpen) { head.classList.remove('is-solid'); setHidden(false); lastY = 0; return; }
+    const dock = Number(head.dataset.dock) || 0;
     const delta = y - lastY;
     if (Math.abs(delta) < MIN_DELTA) return; // keep lastY so slow scrolls still add up
-    if (delta > 0 && y > HIDE_AFTER) setHidden(true);
-    else if (delta < 0) { setHidden(false); head.classList.add('is-solid'); }
+    if (delta > 0 && y > Math.max(HIDE_AFTER, dock)) setHidden(true);
+    else if (delta < 0) { setHidden(false); head.classList.toggle('is-solid', y > dock); }
     lastY = y;
   };
   window.addEventListener('scroll', () => {

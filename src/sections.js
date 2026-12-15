@@ -28,7 +28,8 @@ const words = (t) => t.split(' ').map((w) => `<span class="w">${chars(w)}</span>
 const letters = (t) => `<span class="sr-only">${esc(t)}</span><span class="split" aria-hidden="true">${t.split(' ').map((w) => `<span class="lw">${list([...w], (ch) => `<span class="lt">${esc(ch)}</span>`)}</span>`).join(' ')}</span>`;
 const chars = (w) => list([...w], (ch) => `<span class="ch">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`);
 
-/* Home hero: full-screen background video, copy in the lower half. */
+/* Home hero: background video; giant OTS wordmark on top (it docks into the header logo on scroll),
+   centred copy and two buttons below. The wordmark is decorative: the header logo carries the name. */
 export function homeHero() {
   const h = C.hero;
   return `
@@ -43,11 +44,15 @@ export function homeHero() {
     <div class="hero-veil"></div>
   </div>
   <div class="wrap hero-body">
+    <div class="hero-mark" aria-hidden="true"><span class="hm-word">${list([...h.mark], (ch) => `<span class="hm-l"><i class="hm-dot"></i><span class="hm-g paper">${esc(ch)}</span></span>`)}</span></div>
     <div class="hero-copy">
-      <p class="hero-label">${letters(h.label)}</p>
-      <h1 id="hero-t" class="hero-title paper">${letters(h.title)}</h1>
-      <p class="hero-text">${letters(h.text)}</p>
-      <a href="${h.ctaHref}" class="hero-cta">${esc(h.cta)}</a>
+      <p class="hero-label">${esc(h.label)}</p>
+      <h1 id="hero-t" class="hero-title paper">${esc(h.title)}</h1>
+      <p class="hero-text">${esc(h.text)}</p>
+      <div class="hero-actions">
+        <a href="${h.ctaHref}" class="hero-cta">${esc(h.cta)}</a>
+        <a href="${h.cta2Href}" class="hero-cta hero-cta-line">${esc(h.cta2)}</a>
+      </div>
     </div>
   </div>
 </section>`;

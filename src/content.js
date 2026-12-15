@@ -239,6 +239,9 @@ export const C = {
     text: '[Programmi online di preparazione atletica per giocatori di basket]',
     cta: 'Scopri i programmi',
     ctaHref: 'programmi.html',
+    cta2: 'Fai il quiz', // secondo bottone, con il bordo
+    cta2Href: 'programmi.html#quiz',
+    mark: 'OTS', // il nome gigante in alto, che scorrendo va al posto del logo
     // Video di sfondo: versione leggera per schermi fino a 768px, poster mostrato subito e con "riduci movimento".
     video: 'media/hero.mp4',
     videoMobile: 'media/hero-mobile.mp4',

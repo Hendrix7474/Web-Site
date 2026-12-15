@@ -28,7 +28,7 @@ document.querySelector('#app').innerHTML = `${S.paperFilter}
 
 setupHeader();
 setupFooter();
-A.setupHeroIntro();
+A.setupHeroMark();
 A.setupProblem();
 A.setupMethod();
 A.setupHomeHero();

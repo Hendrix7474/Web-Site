@@ -13,10 +13,6 @@ const ROT = [-7, 5, -4, 8];
   requested after the page has loaded (and never with "reduce motion" or Data Saver).
   Phones get the lighter file. The video pauses while the hero is off screen.
 */
-/*
-  Hero entrance: label → headline → subheadline, letter by letter from below, in reading order.
-  The CTA button fades up as a whole at the end. Waits for the web fonts (max 0.8s).
-*/
 // METODO (stile pannello nero): un principio alla volta è attivo — rosso nell'elenco, sua carta in cima al mazzo,
 // sua riga sotto le carte. Si cambia toccando/passando sui titoli e scorrendo la pagina.
 // Su schermi larghi il blocco resta fermo al centro mentre scorrono i 4 principi (come la vecchia sezione).
@@ -203,33 +199,72 @@ export function setupProblem() {
   gsap.fromTo($('.pb-card', sec), { rotation: 4, y: 10 }, { rotation: 8, y: -10, ease: 'none', scrollTrigger: { ...st } });
 }
 
-export function setupHeroIntro() {
-  const copy = $('.hero-copy');
-  if (!copy || reduce) return;
-  copy.classList.add('is-pending');
+/*
+  HERO (home), sullo schema di remote.com.
+  Entrata: ogni lettera del nome gigante nasce da una pallina rossa che rimbalza e si apre nella lettera,
+  una dopo l'altra; intanto etichetta, titolo, frase e bottoni salgono in sequenza.
+  Scorrendo: il nome resta fermo in alto, si rimpicciolisce e scivola fino al logo del menu, dove si scambia con lui.
+  Con "riduci movimento" niente di tutto questo: nome e logo restano fermi e visibili.
+*/
+export function setupHeroMark() {
+  const hero = $('.hero');
+  const word = hero && $('.hm-word', hero);
+  if (!word || reduce) return;
+  const head = $('.site-head');
+  const logo = $('.logo', head);
   const EASE_OUT = [0.22, 1, 0.36, 1];
-  const DUR = 0.5; // durata di ogni lettera
-  // Ogni lettera sale da sotto la propria riga (maschera), in ordine dalla prima all'ultima.
-  // Testi in sequenza: label → titolo → sottotitolo. Il bottone entra intero, alla fine.
-  const texts = [
-    { el: $('.hero-label', copy), step: 0.014 },
-    { el: $('.hero-title', copy), step: 0.03 },
-    { el: $('.hero-text', copy), step: 0.009 },
-  ];
-  const cta = $('.hero-cta', copy);
-  const play = () => {
-    let t = 0.1;
-    texts.forEach(({ el, step }) => {
-      if (!el) return;
-      const lts = $$('.lt', el);
-      animate(lts, { opacity: [0, 1], y: ['105%', '0%'] }, { duration: DUR, delay: stagger(step, { startDelay: t }), ease: EASE_OUT });
-      t += lts.length * step + 0.06; // il testo successivo parte dopo l'ultima lettera di questo
+
+  hero.classList.add('is-pending');
+  const intro = () => {
+    const seq = [];
+    $$('.hm-l', word).forEach((l, i) => {
+      const dot = $('.hm-dot', l);
+      const glyph = $('.hm-g', l);
+      const at = 0.05 + i * 0.13;
+      seq.push([dot, { scale: [0, 1], opacity: [1, 1] }, { at, duration: 0.34, ease: [0.34, 1.56, 0.64, 1] }]);
+      seq.push([glyph, { clipPath: ['circle(0% at 50% 56%)', 'circle(110% at 50% 56%)'] }, { at: at + 0.16, duration: 0.7, ease: EASE_OUT }]);
+      seq.push([dot, { scale: 1.8, opacity: 0 }, { at: at + 0.24, duration: 0.32, ease: 'easeOut' }]);
     });
-    if (cta) animate(cta, { opacity: [0, 1], y: [18, 0] }, { duration: 0.5, delay: t - 0.2, ease: EASE_OUT });
-    copy.classList.remove('is-pending');
+    animate(seq);
+    animate($$('.hero-copy > *', hero), { opacity: [0, 1], y: [22, 0] }, { delay: stagger(0.08, { startDelay: 0.3 }), duration: 0.7, ease: EASE_OUT });
+    hero.classList.remove('is-pending');
   };
+
+  // Aggancio al logo. m = misure prese col nome al suo posto naturale (pagina in cima).
+  let m = null;
+  let ticking = false;
+  const measure = () => {
+    word.style.transform = '';
+    const r = word.getBoundingClientRect();
+    const dock = Math.round(Math.min(Math.max(window.innerHeight * 0.42, 220), 420)); // pixel di scorrimento per arrivare al logo
+    m = { x: r.left, y: r.top + window.scrollY, w: r.width, lx: logo.offsetLeft, ly: logo.offsetTop, lw: logo.offsetWidth, dock };
+    head.dataset.dock = String(dock);
+  };
+  const render = () => {
+    ticking = false;
+    const s = Math.max(0, window.scrollY);
+    const p = Math.min(s / m.dock, 1);
+    const k = 1 + (m.lw / m.w - 1) * p;
+    const tx = (m.lx - m.x) * p;
+    const ty = s + (m.ly - m.y) * p; // "+ s" lo tiene fermo mentre la pagina scorre
+    word.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${k})`;
+    word.style.opacity = p < 0.92 ? '1' : String(Math.max(0, (1 - p) / 0.08));
+    word.style.visibility = p >= 1 ? 'hidden' : '';
+    logo.style.opacity = p > 0.9 ? String(Math.min(1, (p - 0.9) / 0.1)) : '0';
+  };
+  const onScroll = () => {
+    if (!ticking && m) { ticking = true; requestAnimationFrame(render); }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => { measure(); render(); });
+  logo.style.opacity = window.scrollY > 0 ? '' : '0';
+
   const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]) : Promise.resolve();
-  fontsReady.then(() => requestAnimationFrame(play));
+  fontsReady.then(() => requestAnimationFrame(() => {
+    measure();
+    render();
+    intro();
+  }));
 }
 
 // COSA RICEVI: il riquadro dell'anteprima apre una finestra con il video (si chiude con ×, Esc o toccando fuori).

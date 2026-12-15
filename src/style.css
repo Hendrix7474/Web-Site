@@ -73,54 +73,69 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .ph.redph { background: linear-gradient(170deg, #EE5B3F, var(--red-deep)); }
 
 /* ---------- HERO (home) ----------
-   Full-screen video background, copy in the lower half, mobile first.
-   Hierarchy: headline ≈ visual > subheadline > CTA > label. */
-.hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: var(--cream); background: var(--black); overflow: hidden; isolation: isolate; }
+   Sullo schema di remote.com: in alto il nome OTS gigante (si "monta" all'apertura e, scorrendo, va al posto del logo
+   nel menu), sotto il blocco centrato con etichetta, titolo, frase e due bottoni. Dietro, il video con il velo scuro.
+   Gerarchia: OTS ≈ titolo > frase > bottoni > etichetta. */
+.hero { position: relative; color: var(--cream); background: var(--black); overflow: hidden; isolation: isolate; }
 .hero-media { position: absolute; inset: 0; z-index: -1; }
 .hero-poster img, .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-video { opacity: 0; transition: opacity .6s cubic-bezier(.23,1,.32,1); }
 .hero-video.is-playing { opacity: 1; }
-/* Veil in palette colours only: --black (13,13,13) behind the copy, fading out upwards,
-   with a warm --sun-3 (158,84,32) cast so the video keeps the sunset tone of the reference. */
+/* Velo nei colori del sito: --black (13,13,13) in alto dietro il nome e in basso dietro il testo,
+   più una nota calda --sun-3 (158,84,32) che tiene il tono del video. */
 .hero-veil { position: absolute; inset: 0; background:
-  linear-gradient(to top, rgba(13,13,13,.72) 0%, rgba(13,13,13,.55) 32%, rgba(13,13,13,.3) 52%, rgba(13,13,13,0) 72%),
-  linear-gradient(to bottom, rgba(13,13,13,.4) 0%, rgba(13,13,13,0) 16%),
-  linear-gradient(to top, rgba(158,84,32,.28), rgba(158,84,32,0) 60%); }
-.hero-copy { text-shadow: 0 1px 18px rgba(13,13,13,.45); }
-.hero-body { width: 100%; padding-top: calc(var(--head-h) + 24px); padding-bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px)); }
-.hero-copy { max-width: 640px; display: grid; justify-items: start; }
-.hero-label { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(251,248,225,.9); }
-.hero-title { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 15.5vw, 128px); line-height: 1.16; letter-spacing: -.005em; text-wrap: balance; text-shadow: none; } /* testo più grande del sito; texture carta stropicciata (.paper) come i titoli rossi */
-.hero-text { margin: 14px 0 0; font-size: clamp(26px, 7.4vw, 40px); line-height: 1.16; font-weight: 400; color: rgba(251,248,225,.86); max-width: 22ch; text-wrap: pretty; } /* circa metà del titolo */
-.hero-cta { margin-top: 24px; display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 0 30px; border-radius: 999px; background: var(--red); color: var(--cream); font-size: 18px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; transition: background-color .2s ease, transform .16s cubic-bezier(.23,1,.32,1); }
+  linear-gradient(to top, rgba(13,13,13,.82) 0%, rgba(13,13,13,.62) 30%, rgba(13,13,13,.28) 55%, rgba(13,13,13,0) 72%),
+  linear-gradient(to bottom, rgba(13,13,13,.5) 0%, rgba(13,13,13,0) 34%),
+  linear-gradient(to top, rgba(158,84,32,.26), rgba(158,84,32,0) 60%); }
+.hero-body { container-type: inline-size; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding-top: calc(var(--head-h) + env(safe-area-inset-top, 0px) + 10px); padding-bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px)); }
+
+/* il nome gigante: stesse proporzioni del logo (Anton corsivo, spaziatura .02em, interlinea 1), così rimpicciolito combacia */
+.hero-mark { width: 100%; display: flex; justify-content: center; pointer-events: none; user-select: none; }
+.hm-word { display: inline-flex; font-family: var(--display); font-weight: 400; font-style: italic; text-transform: uppercase; letter-spacing: .02em; line-height: 1; white-space: nowrap; color: var(--cream);
+  font-size: min(calc(100vw / 1.5), 30svh); font-size: min(calc(100cqi / 1.42), 30svh); transform-origin: 0 0; will-change: transform; }
+.hm-l { position: relative; display: block; }
+.hm-g { display: block; }
+.hm-dot { position: absolute; left: 50%; top: 56%; width: .34em; height: .34em; margin: -.17em 0 0 -.17em; border-radius: 50%; background: var(--red); transform: scale(0); opacity: 0; }
+
+.hero-copy { margin-top: auto; padding-top: 24px; width: 100%; max-width: 1000px; display: grid; justify-items: center; text-shadow: 0 1px 18px rgba(13,13,13,.45); }
+.hero-label { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(251,248,225,.9); }
+.hero-title { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: min(clamp(44px, 12.4vw, 104px), 9.4svh); line-height: 1.02; letter-spacing: -.005em; text-wrap: balance; text-shadow: none; } /* texture carta stropicciata (.paper) come i titoli rossi */
+.hero-text { margin: 14px 0 0; max-width: 34ch; font-size: clamp(18px, 4.8vw, 24px); line-height: 1.4; color: rgba(251,248,225,.86); text-wrap: pretty; }
+.hero-actions { width: 100%; max-width: 460px; display: grid; gap: 12px; margin-top: 24px; }
+.hero-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; border: 2px solid var(--red); border-radius: 999px; background: var(--red); color: var(--cream); font-size: 18px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; text-shadow: none; transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .16s cubic-bezier(.23,1,.32,1); }
+.hero-cta-line { background: transparent; border-color: rgba(251,248,225,.75); }
 .hero-cta:active { transform: scale(.97); }
-@media (hover: hover) and (pointer: fine) { .hero-cta:hover { background: var(--red-deep); } }
+@media (hover: hover) and (pointer: fine) {
+  .hero-cta:hover { background: var(--red-deep); border-color: var(--red-deep); }
+  .hero-cta-line:hover { background: var(--cream); border-color: var(--cream); color: var(--ink); }
+}
 .hero-cta:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 
-/* Entrata: label → titolo → sottotitolo, lettera per lettera dal basso in ordine; poi il bottone intero.
-   Entrance is driven by JS (anim.js → setupHeroIntro); until it runs, the copy waits hidden.
-   Without JS or with reduced motion the class is never added and the text is simply there. */
-.hero-copy.is-pending .lt, .hero-copy.is-pending .hero-cta { opacity: 0; }
+/* Entrata (anim.js → setupHeroMark): finché parte, nome e testi aspettano nascosti.
+   Senza JS o con "riduci movimento" la classe non viene mai messa e tutto è già al suo posto. */
+.hero.is-pending .hm-g { clip-path: circle(0% at 50% 56%); }
+.hero.is-pending .hero-copy > * { opacity: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.hero-copy .lw { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: .18em .04em .1em; margin: -.18em -.04em -.1em; } /* maschera: la lettera esce da sotto la riga; il margine tiene spazio per accenti e code */
-.hero-copy .lt { display: inline-block; will-change: transform, opacity; }
 
 @media (min-width: 769px) {
-  .hero { min-height: 100svh; }
-  /* il testo occupa gran parte dello schermo: velo più ampio da sinistra e dal basso */
   .hero-veil { background:
-    linear-gradient(to right, rgba(13,13,13,.62) 0%, rgba(13,13,13,.46) 45%, rgba(13,13,13,.2) 75%, rgba(13,13,13,.08) 100%),
-    linear-gradient(to top, rgba(13,13,13,.5) 0%, rgba(13,13,13,0) 55%),
-    linear-gradient(to bottom, rgba(13,13,13,.4) 0%, rgba(13,13,13,0) 16%),
-    linear-gradient(to top, rgba(158,84,32,.25), rgba(158,84,32,0) 60%); }
-  .hero-body { padding-bottom: clamp(48px, 8vh, 96px); }
-  .hero-copy { max-width: 1180px; }
-  .hero-text { max-width: 24ch; font-size: min(clamp(36px, 4.4vw, 60px), 6.6vh); line-height: 1.12; margin-top: 16px; }
-  .hero-cta { width: auto; margin-top: 30px; min-height: 60px; padding: 0 40px; }
+    radial-gradient(70% 55% at 50% 80%, rgba(13,13,13,.5), rgba(13,13,13,0) 75%),
+    linear-gradient(to top, rgba(13,13,13,.7) 0%, rgba(13,13,13,.4) 35%, rgba(13,13,13,0) 65%),
+    linear-gradient(to bottom, rgba(13,13,13,.5) 0%, rgba(13,13,13,0) 34%),
+    linear-gradient(to top, rgba(158,84,32,.24), rgba(158,84,32,0) 60%); }
+  .hero-body { padding-top: calc(var(--head-h) + 16px); padding-bottom: clamp(40px, 7svh, 88px); }
+  .hm-word { font-size: min(calc(100vw / 1.5), 32svh); font-size: min(calc(100cqi / 1.42), 32svh); }
+  .hero-text { margin-top: 18px; font-size: min(clamp(20px, 2vw, 26px), 3.2svh); }
+  .hero-actions { width: auto; max-width: none; display: flex; justify-content: center; margin-top: 30px; }
+  .hero-cta { min-height: 60px; padding: 0 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-video { display: none; }
 }
+/* Mentre il nome gigante è in vista il logo del menu è lui: il logo piccolo compare quando il nome arriva al suo posto
+   (opacità decisa da anim.js). Resta sempre visibile col menu aperto e quando si arriva al logo col tasto Tab. */
+body.menu-open .site-head .logo, .site-head .logo:focus-visible { opacity: 1 !important; }
 /* On the home page the header sits on the dark video, so its text starts light. */
 body[data-page="home"] .site-head:not(.is-solid), body:not([data-page]) .site-head:not(.is-solid) { color: var(--cream); }
 
