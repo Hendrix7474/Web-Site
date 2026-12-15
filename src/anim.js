@@ -54,8 +54,8 @@ export function setupMethod() {
     if (!instant && !reduce) animate(desc, { opacity: [0, 1], y: [10, 0] }, { duration: 0.35, ease: EASE });
   };
   show(0, true);
+  // si cambia voce solo cliccando/toccando un titolo (passarci sopra col mouse non la cambia)
   btns.forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.i))));
-  if (finePointer) btns.forEach((b) => hover(b, () => { show(Number(b.dataset.i)); }));
 
   if (reduce) return; // movimento ridotto: tutto fermo, si cambia solo toccando i titoli
 
@@ -617,8 +617,7 @@ export function setupPillars() {
     if (!instant && !reduce) animate(desc, { opacity: [0, 1], y: [10, 0] }, { duration: 0.35, ease: EASE });
   };
   show(0, true);
-  btns.forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.i))));
-  if (finePointer) btns.forEach((b) => hover(b, () => { show(Number(b.dataset.i)); }));
+  btns.forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.i)))); // solo al clic, non al passaggio del mouse
 
   if (reduce) return;
   const loop = animate($('.marquee .track'), { x: ['0%', '-50%'] }, { duration: 28, ease: 'linear', repeat: Infinity });
