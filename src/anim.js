@@ -78,9 +78,22 @@ export function setupMethod() {
   mm.add('(min-width: 961px)', () => {
     ScrollTrigger.create({ trigger: body, start: 'center center', end: `+=${n * 55}%`, pin: body, onUpdate: pick });
   });
-  // mobile: è attivo il principio che passa a metà schermo (il suo titolo diventa rosso e la sua carta va in cima)
+  // mobile: è attivo l'ultimo principio il cui titolo ha superato la linea al 55% dello schermo
+  // (il suo titolo diventa rosso e la sua carta va in cima). Si ricalcola a ogni movimento, in giù e in su,
+  // anche con uno scorrimento veloce: sopra l'elenco resta il primo, sotto resta l'ultimo.
   mm.add('(max-width: 960px)', () => {
-    items.forEach((li, i) => ScrollTrigger.create({ trigger: li, start: 'top 55%', end: 'bottom 55%', onToggle: (st) => { if (st.isActive) show(i); } }));
+    const pickMobile = () => {
+      const line = window.innerHeight * 0.55;
+      let k = 0;
+      items.forEach((li, i) => { if (li.getBoundingClientRect().top <= line) k = i; });
+      show(k);
+    };
+    ScrollTrigger.create({
+      trigger: $('.m-list', sec), start: 'top 55%', end: 'bottom 55%',
+      onUpdate: pickMobile, onToggle: pickMobile,
+      onLeave: () => show(n - 1), onLeaveBack: () => show(0),
+    });
+    pickMobile();
   });
 
   // timeline: la linea si disegna da sinistra a destra (dall'alto in basso su mobile), poi le fasi
