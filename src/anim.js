@@ -38,7 +38,7 @@ export function setupMethod() {
     if (i === active) return;
     const prev = active;
     active = i;
-    btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    btns.forEach((b, j) => { b.setAttribute('aria-pressed', String(j === i)); b.parentElement.classList.toggle('is-on', j === i); });
     count.textContent = `${pad(i + 1)} / ${pad(n)}`;
     const opts = instant || reduce ? { duration: 0 } : SPRING;
     cards.forEach((c, j) => {
@@ -78,10 +78,29 @@ export function setupMethod() {
   mm.add('(min-width: 961px)', () => {
     ScrollTrigger.create({ trigger: body, start: 'center center', end: `+=${n * 55}%`, pin: body, onUpdate: pick });
   });
-  // mobile: è attivo l'ultimo principio il cui titolo ha superato la linea al 55% dello schermo
-  // (il suo titolo diventa rosso e la sua carta va in cima). Si ricalcola a ogni movimento, in giù e in su,
-  // anche con uno scorrimento veloce: sopra l'elenco resta il primo, sotto resta l'ultimo.
+  // telefono e tablet: come su computer il blocco (carte + elenco) si ferma sotto la barra in alto e,
+  // scorrendo, cambia principio da 1 a 4; poi la pagina riparte. Risalendo fa lo stesso da 4 a 1.
+  // Mentre è fermo si vede solo la riga del principio attivo (le altre si chiudono), così tutto sta nello schermo.
+  // Se lo schermo è troppo basso anche così, niente blocco: vale l'ultimo titolo che ha superato metà schermo.
   mm.add('(max-width: 960px)', () => {
+    const list = $('.m-list', sec);
+    const headH = () => $('.site-head')?.offsetHeight || 64;
+    const measure = () => {
+      const h = Math.max(...items.map((li) => $('.m-li-tx', li).scrollHeight));
+      list.style.setProperty('--tx-h', `${h}px`);
+    };
+    sec.classList.add('m-pin');
+    measure();
+    if (body.offsetHeight <= window.innerHeight - headH() - 16) {
+      ScrollTrigger.addEventListener('refreshInit', measure);
+      ScrollTrigger.create({
+        trigger: body, pin: body, anticipatePin: 1, invalidateOnRefresh: true,
+        start: () => `top ${Math.max(headH() + 8, (window.innerHeight - body.offsetHeight) / 2)}px`,
+        end: `+=${n * 50}%`, onUpdate: pick,
+      });
+      return () => { ScrollTrigger.removeEventListener('refreshInit', measure); sec.classList.remove('m-pin'); };
+    }
+    sec.classList.remove('m-pin');
     const pickMobile = () => {
       const line = window.innerHeight * 0.55;
       let k = 0;

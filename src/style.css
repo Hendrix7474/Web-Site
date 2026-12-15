@@ -152,6 +152,18 @@ body[data-page="home"] .site-head:not(.is-solid), body:not([data-page]) .site-he
 .m-desc { margin: 0; max-width: 44ch; min-height: 5.2em; font-size: 16px; line-height: 1.5; color: rgba(251,248,225,.68); }
 .m-desc b { display: block; margin-bottom: 6px; color: var(--cream); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
 .m-count { font-size: 12px; letter-spacing: .14em; color: #8A8A8A; border: 1px solid #333; border-radius: 999px; padding: 6px 12px; }
+/* telefono e tablet, blocco fermo durante lo scorrimento (classe messa da anim.js): più compatto,
+   e sotto i titoli si apre solo la riga del principio attivo (altezza fissa = la riga più lunga, così niente salti) */
+@media (max-width: 960px) {
+  .method.m-pin .m-body { gap: 18px; padding-top: 16px; }
+  .method.m-pin .m-visual { gap: 14px; }
+  .method.m-pin .m-cards { width: min(220px, 58%); margin-top: 6px; }
+  .method.m-pin .m-list { gap: 8px; }
+  .method.m-pin .m-list li { display: grid; grid-template-rows: auto 0px; transition: grid-template-rows .35s cubic-bezier(.33,1,.68,1); }
+  .method.m-pin .m-list li.is-on { grid-template-rows: auto var(--tx-h, 3em); }
+  .method.m-pin .m-li-tx { min-height: 0; overflow: hidden; margin: 0; padding-top: 4px; opacity: 0; transition: opacity .25s ease; }
+  .method.m-pin .m-list li.is-on .m-li-tx { opacity: 1; transition-delay: .08s; }
+}
 /* Timeline (opzionale): più leggera del blocco sopra */
 .m-time { margin-top: 44px; padding: 0 var(--mp); }
 .m-time-label { margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(251,248,225,.55); }
