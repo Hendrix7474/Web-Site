@@ -72,16 +72,56 @@ export function setupMethod() {
   const loop = animate($('.m-track', sec), { x: ['0%', '-50%'] }, { duration: 28, ease: 'linear', repeat: Infinity });
   inView($('.m-marquee', sec), () => { loop.play(); return () => loop.pause(); });
 
-  // scorrendo si passa da un principio al successivo
+  // Scendendo la prima volta il blocco si ferma e, scorrendo, si passa da un principio al successivo (1 → 4).
+  // Finito il giro (o appena si torna su) il blocco si sblocca per sempre: la pagina scorre normale in tutte
+  // e due le direzioni e resta acceso il principio a cui si era arrivati (si cambia solo toccando i titoli).
+  let done = false;
   const pick = (st) => show(Math.min(n - 1, Math.floor(st.progress * n)));
+  // toglie il blocco tenendo ferma la pagina sullo schermo (lo spazio che il blocco occupava sparisce)
+  const release = (st) => {
+    if (done) return;
+    done = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      const dist = st.pin ? st.end - st.start : 0;
+      const target = y >= st.end ? y - dist : y > st.start && st.pin ? st.start : y;
+      st.kill();
+      if (target !== y) window.scrollTo({ top: target, behavior: 'instant' });
+      ScrollTrigger.refresh();
+    });
+  };
+  // il blocco fermo: passato il quarto principio si sblocca appena la pagina smette di scorrere
+  // (così non si interrompe lo scorrimento), oppure subito se si torna su
+  const pinOnce = (vars) => {
+    let maxP = 0;
+    let waiting = false;
+    const st = ScrollTrigger.create({
+      ...vars,
+      onUpdate: (self) => {
+        if (done) return;
+        maxP = Math.max(maxP, self.progress);
+        if (waiting || (self.direction < 0 && maxP > 0.03)) { release(self); return; }
+        pick(self);
+      },
+      onLeave: (self) => {
+        show(n - 1);
+        waiting = true;
+        const onEnd = () => { ScrollTrigger.removeEventListener('scrollEnd', onEnd); release(self); };
+        ScrollTrigger.addEventListener('scrollEnd', onEnd);
+        requestAnimationFrame(() => { if (!ScrollTrigger.isScrolling()) onEnd(); });
+      },
+    });
+    return st;
+  };
   const mm = gsap.matchMedia();
   mm.add('(min-width: 961px)', () => {
-    ScrollTrigger.create({ trigger: body, start: 'center center', end: `+=${n * 55}%`, pin: body, onUpdate: pick });
+    if (done) return;
+    pinOnce({ trigger: body, start: 'center center', end: `+=${n * 55}%`, pin: body });
   });
-  // telefono e tablet: come su computer il blocco (carte + elenco) si ferma sotto la barra in alto e,
-  // scorrendo, cambia principio da 1 a 4; poi la pagina riparte. Risalendo fa lo stesso da 4 a 1.
+  // telefono e tablet: come su computer il blocco (carte + elenco) si ferma sotto la barra in alto.
   // Mentre è fermo si vede solo la riga del principio attivo (le altre si chiudono), così tutto sta nello schermo.
-  // Se lo schermo è troppo basso anche così, niente blocco: vale l'ultimo titolo che ha superato metà schermo.
+  // Se lo schermo è troppo basso anche così, niente blocco: scendendo vale l'ultimo titolo che ha superato
+  // metà schermo, e anche qui dopo il primo giro (o tornando su) la voce non cambia più scorrendo.
   mm.add('(max-width: 960px)', () => {
     const list = $('.m-list', sec);
     const headH = () => $('.site-head')?.offsetHeight || 64;
@@ -91,28 +131,34 @@ export function setupMethod() {
     };
     sec.classList.add('m-pin');
     measure();
+    ScrollTrigger.addEventListener('refreshInit', measure);
+    const cleanup = () => { ScrollTrigger.removeEventListener('refreshInit', measure); sec.classList.remove('m-pin'); };
+    if (done) return cleanup;
     if (body.offsetHeight <= window.innerHeight - headH() - 16) {
-      ScrollTrigger.addEventListener('refreshInit', measure);
-      ScrollTrigger.create({
+      pinOnce({
         trigger: body, pin: body, anticipatePin: 1, invalidateOnRefresh: true,
         start: () => `top ${Math.max(headH() + 8, (window.innerHeight - body.offsetHeight) / 2)}px`,
-        end: `+=${n * 50}%`, onUpdate: pick,
+        end: `+=${n * 50}%`,
       });
-      return () => { ScrollTrigger.removeEventListener('refreshInit', measure); sec.classList.remove('m-pin'); };
+      return cleanup;
     }
-    sec.classList.remove('m-pin');
-    const pickMobile = () => {
+    // schermo basso: niente blocco, tutte le righe visibili
+    cleanup();
+    let maxK = 0;
+    const pickMobile = (self) => {
+      if (done) return;
       const line = window.innerHeight * 0.55;
       let k = 0;
       items.forEach((li, i) => { if (li.getBoundingClientRect().top <= line) k = i; });
+      if (self && self.direction < 0 && maxK > 0) { release(self); return; }
+      maxK = Math.max(maxK, k);
       show(k);
     };
     ScrollTrigger.create({
-      trigger: $('.m-list', sec), start: 'top 55%', end: 'bottom 55%',
-      onUpdate: pickMobile, onToggle: pickMobile,
-      onLeave: () => show(n - 1), onLeaveBack: () => show(0),
+      trigger: list, start: 'top 55%', end: 'bottom 55%',
+      onUpdate: pickMobile,
+      onLeave: (self) => { show(n - 1); release(self); },
     });
-    pickMobile();
   });
 
   // timeline: la linea si disegna da sinistra a destra (dall'alto in basso su mobile), poi le fasi
